@@ -1,6 +1,6 @@
 # Política de Privacidade — CyreneBot
 
-**Proposta de atualização: 15 de outubro de 2026 — em revisão, ainda não em vigor.** *(English version below / versão em inglês no fim.)*
+**Última atualização: 22 de novembro de 2026.** *(English version below / versão em inglês no fim.)*
 
 CyreneBot é um bot do Discord sobre o jogo Honkai: Star Rail. Esta página explica, sem rodeio, o
 que ele guarda sobre você, por quanto tempo, com quem isso é compartilhado, como pedir a exclusão
@@ -272,14 +272,11 @@ o bot com ChatGPT/Luna. A Cyrene pode enviar mensagens e contexto necessário a 
 provedores para gerar respostas e avaliar o funcionamento do bot em testes de modelos. Testar
 essas respostas é diferente de o provedor usar o conteúdo para treinar ou melhorar seus modelos.
 
-O código suporta Ollama, llama.cpp e um adaptador de classificação para processamento local;
-a localização efetiva depende da implantação, ainda não confirmada nesta proposta. Quando o
-roteador **Jev/TypeSafe via Vercel AI Gateway** está configurado para o serviço externo, ele recebe
-a mensagem atual e até seis turnos anteriores para identificar a intenção. Nomes, menções e outros
-dados pessoais escritos nesses textos podem fazer parte desse envio. O roteador não recebe o
-banco inteiro nem uma cópia separada do perfil ou da memória.
+O código suporta processamento local (Ollama e llama.cpp) e provedores externos opcionais
+(assinatura ChatGPT via Sign in with ChatGPT e API Claude da Anthropic), conforme a configuração
+da instância. Não há roteador externo separado via Vercel AI Gateway.
 
-Se um provedor externo de geração, como **OpenCode Zen**, for habilitado pelo responsável, ele
+Se um provedor externo de geração for habilitado pelo responsável, ele
 poderá receber a pergunta, o histórico e o contexto necessário à resposta, inclusive os recortes
 de terceiros da seção 1 e memórias do autor; o slot de visão também poderá enviar a imagem endereçada ao bot. Não envie
 segredos ou informações sensíveis ao bot. Consulte o responsável para saber a configuração ativa.
@@ -366,26 +363,18 @@ ou oposição ao uso de seus dados, use o Contato.
 
 ## 6. Segurança e onde os dados ficam
 
-**Segundo confirmação do responsável em 6 de outubro de 2026, a criptografia em repouso está
-ativa.** Esta é uma declaração do responsável, não uma auditoria independente; ela não especifica
-algoritmo nem comprova a cobertura de cada cópia de segurança.
-
-**Pendência desta proposta antes de entrar em vigor:** confirmar a localização, os acessos,
-a cobertura de cifragem dos backups e os backups efetivamente usados em produção. A declaração
-da versão anterior é preservada abaixo para revisão; a confirmação acima não comprova seus
-demais detalhes:
-
-> Os dados ficam num banco de dados num servidor privado na Alemanha, sem acesso público: só eu
-> acesso, por conexão administrativa autenticada. **O volume onde o banco e as cópias de segurança
-> ficam é cifrado em repouso.** Cópias de segurança são feitas diariamente e rodadas fora depois de
-> 14 dias.
+Os dados ficam num banco de dados num servidor privado na Alemanha, sem acesso público: só o
+responsável acessa, por conexão administrativa autenticada. **O volume onde o banco e as cópias de
+segurança ficam é cifrado em repouso** (conforme confirmação do responsável; não há auditoria
+independente). Cópias de segurança são feitas diariamente no servidor e rodadas fora depois de
+14 dias; o responsável também pode manter cópias locais de redundância em seu computador pessoal
+(até 7 cópias mais recentes), com as mesmas exclusões de conteúdo abaixo.
 
 O `bot.sh` exclui dos dumps o conteúdo de sessões, trocas, cache, respostas paginadas, memórias
 aprendidas, recibos de aprendizagem e memórias manuais por escopo. A memória manual antiga
 preservada no perfil continua sujeita ao backup do perfil. Políticas, contadores, recibos de
 franquia e auditorias permanecem nos dumps para preservar limites e rastreabilidade; sessões e
-tokens OAuth não são persistidos. Isso não comprova execução, existência de outras cópias,
-cifragem nem rotação. Os provedores de IA ativos e suas condições também precisam ser confirmados.
+tokens OAuth não são persistidos.
 
 Nenhum sistema é perfeito, e eu não posso prometer segurança absoluta. As funções de contexto
 podem processar dados de pessoas que não chamaram o bot, conforme a seção 1.
@@ -414,13 +403,13 @@ verdade o que é guardado, por quanto tempo ou com quais provedores é compartil
 
 # Privacy Policy — CyreneBot
 
-**Proposed update: October 15, 2026 — under review, not yet effective.** *(Portuguese is the version written for the bot's users; this
+**Last updated: November 22, 2026.** *(Portuguese is the version written for the bot's users; this
 English translation says the same things.)*
 
 CyreneBot is a Discord bot about the game Honkai: Star Rail. This page explains what it stores about
 you, for how long, who it is shared with, and how to request deletion and which records remain.
 
-**Data controller:** Heitor Oliveira Ramos — see [Contact](#contact-1).
+**Data controller:** Heitor Oliveira Ramos — see [Contact](#contact).
 The rules for using the bot are in the [Terms of Service](TERMOS.md).
 
 ## 1. What is stored, and why
@@ -682,14 +671,11 @@ the bot with ChatGPT/Luna. Cyrene may send messages and necessary context to dif
 to generate answers and evaluate the bot's operation during model tests. Testing these answers
 differs from a provider using the content to train or improve its models.
 
-The code supports Ollama, llama.cpp and a classification adapter for local processing; the actual
-location depends on deployment, which has not been confirmed in this proposal. When the
-**Jev/TypeSafe router through Vercel AI Gateway** is configured to use the external service, it
-receives the current message and up to six previous turns to identify intent. Names, mentions and
-other personal data written in those texts may be included. The router does not receive the
-entire database or a separate copy of your profile or memory.
+The code supports local processing (Ollama and llama.cpp) and optional external providers
+(ChatGPT subscription via Sign in with ChatGPT and Anthropic's Claude API), depending on the
+instance configuration. There is no separate external router through Vercel AI Gateway.
 
-If an external generation provider, such as **OpenCode Zen**, is enabled by the operator, it may
+If an external generation provider is enabled by the operator, it may
 receive the question, history and context needed to answer, including third-party excerpts from
 section 1 and the author's memories; the
 vision slot may also send an image addressed to the bot. Do not send secrets or sensitive
@@ -709,7 +695,7 @@ which data has been used outside that flow. This policy makes no guarantee about
 or retention. Processing, retention periods and
 data locations at external services depend on those providers' terms; the local 30-day rule and
 deletion command are not a guarantee about third-party copies. For information or requests
-concerning this processing, use [Contact](#contact-1).
+concerning this processing, use [Contact](#contact).
 
 ### OpenAI: model improvement and retention
 
@@ -766,7 +752,7 @@ copies or existing backups. It also does not reset server usage or remove its te
 or administrative action audits; those follow section 3 retention. Use Contact for requests about
 these records.
 
-For any other request — including a copy of your data — use [Contact](#contact-1). Answered within
+For any other request — including a copy of your data — use [Contact](#contact). Answered within
 7 days.
 
 Use `/encerrar-conversa` to end a session; uncheck the automatic learning box in `/memoria` to stop new learned-memory
@@ -777,25 +763,17 @@ to processing your data.
 
 ## 6. Security and where the data lives
 
-**According to the operator's confirmation on October 6, 2026, encryption at rest is active.**
-This is the operator's statement, not an independent audit; it specifies no algorithm and does
-not establish encryption coverage for each backup copy.
-
-**Pending before this proposal takes effect:** confirm the location, access, backup encryption
-coverage and backups actually used in production. The previous version's statement is preserved
-below for review; the confirmation above does not establish its other details:
-
-> Data is stored in a database on a private server in Germany, not publicly reachable: only the
-> developer accesses it, over an authenticated administrative connection. **The volume holding the
-> database and its backups is encrypted at rest.** Backups run daily and are rotated out after 14
-> days.
+Data is stored in a database on a private server in Germany, not publicly reachable: only the
+operator accesses it, over an authenticated administrative connection. **The volume holding the
+database and its backups is encrypted at rest** (per operator confirmation; not an independent
+audit). Backups run daily on the server and are rotated out after 14 days; the operator may also
+keep local redundancy copies on their personal computer (up to 7 most recent copies), subject to
+the same content exclusions below.
 
 `bot.sh` excludes the content of sessions, exchanges, cache, paged answers, learned memories,
 learning receipts and scoped manual memories from dumps. Old manual memory preserved in the
 profile remains subject to profile backups. Policies, counters, allowance receipts and audits
 remain in dumps to preserve limits and traceability; OAuth sessions and tokens are not persisted.
-This does not establish execution, other copies, encryption or rotation. Active AI providers and
-their applicable conditions also require confirmation.
 
 No system is perfect and absolute security cannot be promised. Context features may process data
 about people who did not invoke the bot, as described in section 1.
@@ -807,7 +785,7 @@ system. The dashboard provides no shortcut for that access.
 
 Discord requires users to be 13, or older depending on the country. This bot follows the same rule
 and is not directed at children. If you know of a child's data stored here, tell the developer
-through [Contact](#contact-1) and it will be deleted.
+through [Contact](#contact) and it will be deleted.
 
 ## 8. Changes to this policy
 

@@ -1,6 +1,6 @@
 # Termos de Serviço — CyreneBot
 
-**Proposta de atualização: 15 de outubro de 2026 — em revisão, ainda não em vigor.** *(English version below / versão em inglês no fim.)*
+**Última atualização: 22 de novembro de 2026.** *(English version below / versão em inglês no fim.)*
 
 CyreneBot é um bot do Discord sobre o jogo Honkai: Star Rail, mantido por `HEITOR OLIVEIRA RAMOS`
 como projeto pessoal e gratuito. Esta página é o combinado entre você e eu sobre o uso dele: o que
@@ -229,7 +229,7 @@ caso em que vale o foro do seu domicílio, como manda o CDC.
 
 # Terms of Service — CyreneBot
 
-**Proposed update: October 15, 2026 — under review, not yet effective.** *(Portuguese is the version written for the bot's users; this
+**Last updated: November 22, 2026.** *(Portuguese is the version written for the bot's users; this
 English translation says the same things.)*
 
 CyreneBot is a Discord bot about the game Honkai: Star Rail, maintained by `HEITOR OLIVEIRA RAMOS`
@@ -265,7 +265,7 @@ policy).
 Because it is free and maintained by one person, **there is no availability guarantee**: the bot may
 go down, be slow, disappear for a few days, and commands may change, shrink or vanish without
 notice. No SLA, no on-call, no 24/7 support. What does exist is the support server under
-[Contact](#contact-1), where questions are answered when possible.
+[Contact](#contact), where questions are answered when possible.
 
 ### Per-server AI allowance
 
@@ -311,7 +311,7 @@ lists, talk to the AI, build your characters and compete on `/rank`.
 - Post in a guide or tier list: spam, advertising, malicious links, third-party content you have no
   right to use, or anyone's personal data (doxxing).
 - Exploit a flaw, attempt unauthorized access, extract the database, escalate privileges or probe
-  the infrastructure. Found a serious bug? Report it through [Contact](#contact-1) instead of using
+  the infrastructure. Found a serious bug? Report it through [Contact](#contact) instead of using
   it.
 - Sell, resell, charge for access to the bot, or bundle it into a paid service.
 - Use the bot to support what the game itself forbids: account selling, cheating, paid boosting.
@@ -339,7 +339,7 @@ unpublished or deleted without prior notice.
 
 `/apagar-meus-dados` unlinks your name from already-published content, but the content itself may
 stay up for the community. Want the guide taken down, not just unlinked? Ask through
-[Contact](#contact-1).
+[Contact](#contact).
 
 **On the website** (`expressopompom.com/hsr/cards/` and `/hsr/tierlist/`), the card or tier list you
 build is not published: the image is drawn and returned only to you, and nothing is kept. The same art
@@ -388,7 +388,7 @@ the bot only keeps the record.
 
 Disagree with a warning? Take it up with that server's moderation: internal community disputes are
 not arbitrated here. If the record itself is illegal or abusive, then do get in touch through
-[Contact](#contact-1).
+[Contact](#contact).
 
 Server administrators are responsible for telling their community that the bot is there and that
 this page and the privacy policy apply.
