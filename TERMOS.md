@@ -1,6 +1,6 @@
 # Termos de Serviço — CyreneBot
 
-**Última atualização: 22 de novembro de 2026.** *(English version below / versão em inglês no fim.)*
+**Última atualização: 27 de novembro de 2026.** *(English version below / versão em inglês no fim.)*
 
 CyreneBot é um bot do Discord sobre o jogo Honkai: Star Rail, mantido por `HEITOR OLIVEIRA RAMOS`
 como projeto pessoal e gratuito. Esta página é o combinado entre você e eu sobre o uso dele: o que
@@ -74,8 +74,8 @@ falar com a IA, montar seus builds e disputar o `/rank`.
 
 **Não pode:**
 
-- Automatizar chamadas, floodar comando, rodar script contra o bot, burlar limite de uso ou usar
-  self-bot.
+- Automatizar chamadas, floodar comando, rodar script contra o bot ou suas rotas do site, burlar
+  limite de uso ou usar self-bot.
 - Usar o bot pra assediar, ameaçar, humilhar ou discriminar alguém.
 - Tentar arrancar do modelo conteúdo ilegal, sexual envolvendo menor, instrução pra crime ou
   autolesão — nem contornar as restrições dele ("jailbreak"). Não adianta insistir e não é engraçado.
@@ -113,6 +113,14 @@ no ar pra comunidade. Quer a guia fora do ar, e não só desvinculada? Peça pel
 não é publicado: a imagem é desenhada e devolvida só para você, e nada fica guardado. As mesmas regras
 de arte valem lá: só envie imagem que é sua ou que você tem direito de usar.
 
+**No simulador do site** (`expressopompom.com/hsr/simulador/` e importação por UID via
+`cyrene.expressopompom.com/api/hsr/uid/{uid}`), a consulta usa apenas o UID público informado por
+você para buscar a vitrine pública na Enka.Network/Mihomo, sem login, cookie ou conta do Discord. O
+retorno fica apenas em cache temporário em memória (até 5 minutos; até 60 segundos para UID não
+encontrado), sem gravação em banco, arquivo, backup ou registro de IP, e a rota possui limite global
+de requisições para proteger o serviço. Builds importadas e simulações ficam somente no
+`localStorage` do seu navegador.
+
 ## 5. As respostas da IA
 
 O processamento pode ser local ou usar provedores externos, conforme a configuração informada na
@@ -143,8 +151,8 @@ sem usá-las para aprender fatos pessoais.
 como fonte oficial. Dado de jogo muda a cada patch, e o que o bot diz pode estar velho, incompleto
 ou simplesmente errado. Confira no jogo antes de gastar recurso.
 
-- Nota de build, tier list e posição no `/rank` são heurística e opinião. Não são verdade sobre o
-  jogo nem sobre você.
+- Nota de build, simulações de combate/rotação, tier list e posição no `/rank` são estimativas,
+  heurística e opinião. Não são verdade sobre o jogo nem sobre você.
 - Nada do que o bot escreve é conselho profissional — médico, jurídico, financeiro ou psicológico.
 - Guia e tier list escritas por outras pessoas são delas. Eu não revisei, não endosso e não
   respondo pelo que dizem.
@@ -197,7 +205,7 @@ privacidade.
 
 ## 9. Encerramento
 
-Você pode parar de usar, encerrar uma sessão com `/encerrar-conversa`, desligar a aprendizagem
+Você pode parar de usar, desligar a aprendizagem
 pelo `/memoria` e pedir a exclusão com `/apagar-meus-dados`, confirmando no formulário. A exclusão
 tem as exceções descritas na política. Não mencionar o bot não impede que suas mensagens apareçam
 em recortes de contexto pedidos por terceiros. A administração pode desligar a IA, bloquear canais
@@ -229,7 +237,7 @@ caso em que vale o foro do seu domicílio, como manda o CDC.
 
 # Terms of Service — CyreneBot
 
-**Last updated: November 22, 2026.** *(Portuguese is the version written for the bot's users; this
+**Last updated: November 27, 2026.** *(Portuguese is the version written for the bot's users; this
 English translation says the same things.)*
 
 CyreneBot is a Discord bot about the game Honkai: Star Rail, maintained by `HEITOR OLIVEIRA RAMOS`
@@ -302,8 +310,8 @@ lists, talk to the AI, build your characters and compete on `/rank`.
 
 **You may not:**
 
-- Automate calls, flood commands, run scripts against the bot, circumvent rate limits, or use a
-  self-bot.
+- Automate calls, flood commands, run scripts against the bot or its website endpoints, circumvent
+  rate limits, or use a self-bot.
 - Use the bot to harass, threaten, humiliate or discriminate against anyone.
 - Try to extract illegal content from the model, sexual content involving minors, instructions for
   crime or self-harm — or work around its restrictions ("jailbreaking"). Insisting will not work and
@@ -345,6 +353,13 @@ stay up for the community. Want the guide taken down, not just unlinked? Ask thr
 build is not published: the image is drawn and returned only to you, and nothing is kept. The same art
 rules apply there: only upload an image that is yours or that you have the right to use.
 
+**In the website simulator** (`expressopompom.com/hsr/simulador/` and UID import via
+`cyrene.expressopompom.com/api/hsr/uid/{uid}`), the lookup uses only the public UID you enter to
+query the public showcase on Enka.Network/Mihomo, with no login, cookie or Discord account. Responses
+stay only in a transient in-memory cache (up to 5 minutes; up to 60 seconds for not-found UIDs), with
+zero database, file, backup or IP persistence, and the endpoint enforces a global rate limit to
+protect the service. Imported builds and simulations live solely in your browser's `localStorage`.
+
 ## 5. The AI's answers
 
 Processing may be local or use external providers, depending on the configuration described in
@@ -374,8 +389,8 @@ provider but does not use them to learn personal facts.
 the game, not as an official source. Game data changes every patch, and what the bot says may be
 outdated, incomplete or simply wrong. Check in game before spending resources.
 
-- Build scores, tier lists and `/rank` positions are heuristics and opinion. They are not the truth
-  about the game or about you.
+- Build scores, combat/rotation simulations, tier lists and `/rank` positions are estimates,
+  heuristics and opinion. They are not the truth about the game or about you.
 - Nothing the bot writes is professional advice — medical, legal, financial or psychological.
 - Guides and tier lists written by other people belong to them. They are not reviewed, not endorsed,
   and the developer is not responsible for what they say.
@@ -428,7 +443,7 @@ described in the privacy policy.
 
 ## 9. Ending it
 
-You may stop using the bot, end a session with `/encerrar-conversa`, disable learning through
+You may stop using the bot, disable learning through
 `/memoria` and request deletion with `/apagar-meus-dados`, confirming in its form. Deletion has the
 exceptions described in the policy. Not mentioning the bot does not prevent your messages from
 appearing in context excerpts requested by others. Administrators may disable AI, block channels

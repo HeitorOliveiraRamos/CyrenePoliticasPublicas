@@ -1,6 +1,6 @@
 # Política de Privacidade — CyreneBot
 
-**Última atualização: 22 de novembro de 2026.** *(English version below / versão em inglês no fim.)*
+**Última atualização: 27 de novembro de 2026.** *(English version below / versão em inglês no fim.)*
 
 CyreneBot é um bot do Discord sobre o jogo Honkai: Star Rail. Esta página explica, sem rodeio, o
 que ele guarda sobre você, por quanto tempo, com quem isso é compartilhado, como pedir a exclusão
@@ -20,7 +20,7 @@ As regras de uso do bot estão nos [Termos de Serviço](TERMOS.md).
 | Seu UID do jogo (`/uid`) | Só quando você roda o `/uid` | Buscar sua vitrine pública no jogo pros comandos `/build`, `/perfil` e `/rank`, e, se o seu histórico de batalha da HoYoLAB estiver público, seu endgame pro `/perfil` e pro `/endgame` e pras médias de quem usa a Cyrene (seção 4) |
 | Fim de jogo do seu UID lido da HoYoLAB: times, eidolons, ciclos ou pontos, estrelas, buff, e quando foi a última consulta | Quando seu `/perfil` ou `/endgame` é aberto e numa varredura automática de todo UID vinculado, sem você precisar fazer nada, se o histórico estiver público | O card do `/endgame` com os seus times, e as médias de ciclos e pontos e times usados, entre quem usa a Cyrene (seção 4) |
 | Resumo e Universos do seu UID lidos da HoYoLAB: dias ativos, baús abertos, o brasão do rank da Arbitragem de Anomalias e o progresso nos modos do Universo (Divergente, Simulado, Desastre do Enxame, Ouro e Engrenagens e Domínio Incógnito), com a data da leitura | Quando seu `/perfil` é aberto (os Universos só quando alguém abre a página deles), se o histórico estiver público | Mostrar no card do `/perfil`. Só a última leitura de cada UID fica guardada, pro card continuar mostrando os números, com a data, quando a HoYoLAB não puder ser consultada (seção 4) |
-| Conteúdo das mensagens que você endereça a mim | Menção, resposta a uma mensagem minha, ou uma sessão aberta com `/iniciar-conversa` | Entender a pergunta e responder. Sessões do `/iniciar-conversa` guardam o par pergunta/resposta pra conversa ter fio |
+| Conteúdo das mensagens que você endereça a mim | Menção ou resposta a uma mensagem minha | Entender a pergunta e responder |
 | Evidências factuais e fontes sobre o jogo | Quando uma consulta elegível sobre HSR encontra informação reutilizável | Cache de evidências, sem compartilhar a resposta personalizada. Entradas antigas de respostas deixam de ser usadas e seguem a poda da seção 3 |
 | Nota das suas builds, apelido no jogo, e a build de cada personagem da vitrine como estava quando foi vista: nível, eidolon, cone de luz, relíquias, atributos e a roupa que ela veste | Quando você, ou alguém apontando pra você, roda o `/build` ou o `/perfil`, e quando o dono do bot relê de uma vez as vitrines dos UIDs vinculados | Montar o card (com a arte da roupa vestida) e o ranking do `/rank`; recalcular sua nota quando os pesos da avaliação mudam; avaliar no `/build` uma personagem que já saiu da vitrine (a build salva continua visível pra quem rodar `/build` sobre você, com a data em que foi vista); e dizer à IA quais personagens a conta tem, com eidolon e cone, ao sugerir times |
 | Guias (`/guia`) e tier lists (`/tierlist`) que você escreve, com as imagens que você mesma envia | Enquanto você usa esses comandos | São o conteúdo que você está criando; ficam ligados a você pra você poder editar e continuar de onde parou |
@@ -55,9 +55,7 @@ e consulta os apelidos dos
 IDs que já têm notas de build; esse fluxo não enumera todos os membros.
 
 **A permissão de leitura de quem pede um resumo não é consentimento individual dos autores.**
-Não mencionar o bot não impede essas leituras de contexto. Durante uma sessão aberta com
-`/iniciar-conversa`, suas mensagens naquele canal são processadas mesmo sem menção; os pares de
-pergunta e resposta ficam guardados. Use `/encerrar-conversa` para encerrar a sessão.
+Não mencionar o bot não impede essas leituras de contexto.
 
 ### Painel administrativo e franquia de IA
 
@@ -117,6 +115,28 @@ do Discord ou identificação sua. Como em qualquer acesso pela internet, o ende
 pela Cloudflare e pelo servidor para entregar a resposta; o bot não o associa a você nem o guarda. O que
 você monta no site não é publicado nem mostrado a outras pessoas, e guias e tier lists publicadas no
 Discord não aparecem no site.
+
+### Simulador e consulta de vitrine por UID no site
+
+No simulador do site (`expressopompom.com/hsr/simulador/` e no modo **Meu UID** das páginas de
+personagens), você pode importar a vitrine pública de uma conta sem fazer login. Para contornar o
+bloqueio de CORS das APIs públicas do jogo, o navegador envia à rota `GET /api/hsr/uid/{uid}` em
+`cyrene.expressopompom.com` **somente o UID público do jogo** informado por você.
+
+O servidor consulta a vitrine pública do jogo (Enka.Network ou Mihomo) e devolve ao navegador apenas
+a projeção pública dos personagens exibidos na vitrine. O retorno permanece **somente em cache
+temporário na memória do servidor** por até **5 minutos** (com teto de 500 entradas em memória), e
+UIDs não encontrados ou com vitrine indisponível ficam em cache negativo em memória por até
+**60 segundos** (com teto de 1.000 entradas), sendo descartados ao vencer ou quando o servidor
+reinicia. **Nada disso é gravado no banco de dados (`usuario`, `nota_build` ou qualquer outra tabela),
+em arquivo ou em backup.**
+
+O pedido não leva cookie, conta do Discord nem identificação sua, e o bot não grava o endereço IP em
+banco nem em logs de perfil (como em qualquer acesso pela internet, o IP da conexão passa pela
+Cloudflare e pelo servidor apenas para entregar a resposta). As builds importadas, presets e
+simulações feitas no site ficam apenas no armazenamento local do seu navegador (`localStorage`);
+apagar os dados do site no navegador remove tudo. Links de simulação compartilham apenas os
+parâmetros serializados na própria URL, sem armazenamento no servidor.
 
 ### Memória manual por escopo
 
@@ -206,6 +226,10 @@ de conta e UID substituídos. Esses diagnósticos não incluem os identificadore
   você quando você apaga seus dados. Rascunhos não publicados somem junto com o resto.
 - **Sessões e tokens do dashboard:** somente em memória; 30 minutos de inatividade, máximo de
   oito horas após o login, logout ou reinício do backend encerram a sessão.
+- **Consulta de vitrine por UID no site (`GET /api/hsr/uid/{uid}`):** somente em memória, sem
+  gravação em banco, arquivo ou backup — até 5 minutos para vitrines encontradas e até 60 segundos
+  para UIDs não encontrados, descartados ao vencer ou ao reiniciar o backend. Builds e simulações
+  importadas ficam apenas no `localStorage` do seu navegador até você apagá-los.
 - **Auditoria:** o código prevê retenção de 90 dias para alterações locais e 365 dias para políticas
   globais de IA. Esses registros incluem o ID do administrador que fez a alteração.
 - **Franquia de IA:** recibos técnicos já confirmados ou liberados são podados após 90 dias;
@@ -223,7 +247,8 @@ O que sai da minha infraestrutura, e só o necessário:
 
 - **Discord** — porque é onde o bot vive.
 - **Enka.Network e Mihomo** (serviços públicos de vitrine de HSR) — recebem **o UID do jogo** quando
-  você roda `/build` ou `/perfil`. Nada do seu Discord vai junto.
+  você roda `/build` ou `/perfil` (e outros comandos de avaliação de vitrine) ou quando consulta uma
+  vitrine pelo simulador do site (`GET /api/hsr/uid/{uid}`). Nada do seu Discord vai junto.
 - **HoYoLAB** (HoYoverse) — o bot consulta **o UID do jogo** no histórico de batalha da HoYoLAB,
   usando uma conta da própria Cyrene, não a sua, em dois momentos: quando o seu `/perfil` ou o seu
   `/endgame` é aberto (por você ou por alguém que pediu o seu, inclusive pelos botões de página) e numa varredura
@@ -355,7 +380,7 @@ administrativas; esses registros seguem os prazos da seção 3. Para pedidos sob
 Pra qualquer outro pedido — inclusive uma cópia dos seus dados — use o [Contato](#contato). Respondo
 em até 7 dias.
 
-Para parar uma sessão, use `/encerrar-conversa`; para impedir novas memórias aprendidas, desmarque
+Para impedir novas memórias aprendidas, desmarque
 a caixa de aprendizado automático em `/memoria` e desmarque as entradas que não quer no contexto. Parar de mencionar
 o bot não impede a leitura de seus textos em recortes solicitados por outras pessoas. A administração
 pode desligar a IA no servidor com `/ia` e bloquear canais com `/permissoes`. Para outros pedidos
@@ -403,7 +428,7 @@ verdade o que é guardado, por quanto tempo ou com quais provedores é compartil
 
 # Privacy Policy — CyreneBot
 
-**Last updated: November 22, 2026.** *(Portuguese is the version written for the bot's users; this
+**Last updated: November 27, 2026.** *(Portuguese is the version written for the bot's users; this
 English translation says the same things.)*
 
 CyreneBot is a Discord bot about the game Honkai: Star Rail. This page explains what it stores about
@@ -421,7 +446,7 @@ The rules for using the bot are in the [Terms of Service](TERMOS.md).
 | Your in-game UID (`/uid`) | Only when you run `/uid` | Fetching your public in-game showcase for `/build`, `/perfil` and `/rank`, and, if your HoYoLAB battle chronicle is public, your endgame for `/perfil` and `/endgame` and for the averages across Cyrene users (section 4) |
 | Endgame for your UID read from HoYoLAB: teams, eidolons, cycles or points, stars, buff, and when it was last looked up | When your `/perfil` or `/endgame` is opened and in an automatic sweep of every linked UID, with no action from you, if the chronicle is public | The `/endgame` card with your teams, and average cycles and points and teams used, across Cyrene users (section 4) |
 | Summary and Universes for your UID read from HoYoLAB: active days, chests opened, the Anomaly Arbitration rank badge and progress in the Universe modes (Divergent, Simulated, Swarm Disaster, Gold and Gears and Unknowable Domain), with the date it was read | When your `/perfil` is opened (the Universes only when someone opens their page), if the chronicle is public | Showing them on the `/perfil` card. Only the latest reading per UID is kept, so the card can keep showing the numbers, with their date, when HoYoLAB cannot be queried (section 4) |
-| The content of messages you address to the bot | An @mention, a reply to one of the bot's messages, or a session you opened with `/iniciar-conversa` | Understanding and answering the question. `/iniciar-conversa` sessions store the question/answer pair so the conversation keeps its thread |
+| The content of messages you address to the bot | An @mention or a reply to one of the bot's messages | Understanding and answering the question |
 | Factual game evidence and sources | When an eligible HSR query finds reusable information | An evidence cache, without sharing the personalized answer. Old answer entries are no longer used and follow section 3 pruning |
 | Your build scores, in-game nickname, and each showcased character's build as it was when last seen: level, eidolon, light cone, relics, stats and the outfit they wear | When you, or someone pointing at you, runs `/build` or `/perfil`, and when the bot owner re-reads the showcases of all linked UIDs at once | Drawing the card (with the art of the outfit worn) and the `/rank` leaderboard; recalculating your score when the rating weights change; rating on `/build` a character that has left the showcase (the saved build stays visible to anyone who runs `/build` on you, with the date it was seen); and telling the AI which characters the account has, with eidolon and light cone, when it suggests teams |
 | Guides (`/guia`) and tier lists (`/tierlist`) you write, including art you upload yourself | While you use those commands | It is the content you are creating; it stays linked to you so you can edit it and resume it |
@@ -455,9 +480,7 @@ can also form context. Server `/rank` checks server membership and nicknames for
 have build scores; this flow does not enumerate all members.
 
 **The requester's reading permission is not individual consent from the authors.** Not mentioning
-the bot does not prevent these context reads. During a session opened with `/iniciar-conversa`,
-your messages in that channel are processed even without mentions; question/answer pairs are stored.
-Use `/encerrar-conversa` to end the session.
+the bot does not prevent these context reads.
 
 ### Administrative dashboard and AI allowance
 
@@ -517,6 +540,28 @@ cookie, no Discord account and nothing that identifies you. As with any access o
 connection's IP address passes through Cloudflare and the server to deliver the response; the bot does
 not link it to you or store it. What you build on the website is not published or shown to anyone else,
 and guides and tier lists published on Discord do not appear on the website.
+
+### Simulator and in-game UID showcase lookup on the website
+
+In the website simulator (`expressopompom.com/hsr/simulador/` and the **Meu UID** mode on character
+pages), you can import an account's public showcase without logging in. To work around browser CORS
+restrictions on the game's public showcase APIs, the browser sends **only the public in-game UID**
+you enter to `GET /api/hsr/uid/{uid}` at `cyrene.expressopompom.com`.
+
+The server queries the public in-game showcase (Enka.Network or Mihomo) and returns only the public
+projection of the showcased characters to your browser. The response is kept **only in a transient
+in-memory cache** on the server for up to **5 minutes** (capped at 500 entries in RAM), and
+not-found or unavailable UIDs are kept in an in-memory negative cache for up to **60 seconds**
+(capped at 1,000 entries); both are discarded on expiration or server restart. **Nothing from these
+requests is written to the database (`usuario`, `nota_build`, or any other table), to a file, or to
+a backup.**
+
+The request carries no cookie, no Discord account and nothing that identifies you, and the bot does
+not log or store your IP address in databases or profile logs (as with any access over the internet,
+the connection's IP address passes through Cloudflare and the server only to deliver the response).
+Imported builds, presets and simulations live only in your browser's `localStorage`; clearing the
+site's data in your browser deletes them. Shared simulation links carry only parameters serialized
+in the URL itself, with zero server-side storage.
 
 ### Manual memory by scope
 
@@ -604,6 +649,10 @@ do not include known owner identifiers or game UIDs.
   you when you erase your data. Unpublished drafts are deleted along with everything else.
 - **Dashboard sessions and tokens:** only in memory; 30 minutes of inactivity, at most eight hours
   after login, logout or backend restart end the session.
+- **Website UID showcase lookups (`GET /api/hsr/uid/{uid}`):** only in memory, with zero database,
+  file or backup persistence — up to 5 minutes for found showcases and up to 60 seconds for
+  not-found UIDs, discarded on expiration or backend restart. Imported builds and simulations live
+  only in your browser's `localStorage` until you clear them.
 - **Audits:** the code provides 90-day retention for local changes and 365 days for global AI
   policies. These records include the changing administrator's ID.
 - **AI allowance:** confirmed or released technical receipts are pruned after 90 days; reservations
@@ -620,7 +669,9 @@ What leaves the bot's infrastructure, and only as needed:
 
 - **Discord** — because that is where the bot lives.
 - **Enka.Network and Mihomo** (public HSR showcase services) — they receive **the in-game UID** when
-  you run `/build` or `/perfil`. Nothing about your Discord account goes with it.
+  you run `/build` or `/perfil` (and other showcase evaluation commands), or when you look up a
+  showcase through the website simulator (`GET /api/hsr/uid/{uid}`). Nothing about your Discord
+  account goes with it.
 - **HoYoLAB** (HoYoverse) — the bot looks up **the in-game UID** in the HoYoLAB battle chronicle,
   using an account owned by Cyrene, not yours, at two moments: when your `/perfil` or `/endgame` is
   opened (by you or by someone who asked for yours, page buttons included) and in an automatic sweep that
@@ -755,7 +806,7 @@ these records.
 For any other request — including a copy of your data — use [Contact](#contact). Answered within
 7 days.
 
-Use `/encerrar-conversa` to end a session; uncheck the automatic learning box in `/memoria` to stop new learned-memory
+Uncheck the automatic learning box in `/memoria` to stop new learned-memory
 writes, and uncheck entries you do not want in context. Not mentioning the bot does not
 prevent your text from being read in excerpts requested by others. Server administrators can disable
 AI with `/ia` and block channels with `/permissoes`. Use Contact for other requests or objections
