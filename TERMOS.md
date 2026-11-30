@@ -1,6 +1,6 @@
 # Termos de Serviço — CyreneBot
 
-**Última atualização: 27 de novembro de 2026.** *(English version below / versão em inglês no fim.)*
+**Última atualização: 30 de novembro de 2026.** *(English version below / versão em inglês no fim.)*
 
 CyreneBot é um bot do Discord sobre o jogo Honkai: Star Rail, mantido por `HEITOR OLIVEIRA RAMOS`
 como projeto pessoal e gratuito. Esta página é o combinado entre você e eu sobre o uso dele: o que
@@ -159,9 +159,13 @@ ou simplesmente errado. Confira no jogo antes de gastar recurso.
 
 ## 6. Moderação em servidores
 
-`/avisar` e os comandos de moderação são ferramenta **do servidor**, operada pela moderação de lá.
-Quem adverte, quem configura e quem decide o que fazer com isso é aquela equipe — eu só guardo o
-registro.
+`/avisar`, os comandos de moderação e os **poderes conversacionais opcionais do servidor** (emotes,
+busca indexada de 30 dias, cargos cosméticos, canais/eventos e moderação por conversa, todos
+desligados por padrão até ativação no painel `cyrene.expressopompom.com`) são ferramenta **do
+servidor**, operada pela equipe de lá. Ações mutáveis ou de moderação pedidas por conversa exigem
+permissão tanto do bot quanto do solicitante no Discord e confirmação explícita nos botões do
+Discord (com revisão do motivo redigido pela IA). Quem adverte, quem confirma, quem configura e quem
+decide o que fazer com isso é aquela equipe — eu só executo o que foi confirmado e guardo o registro.
 
 Discordou de uma advertência? Resolva com a moderação do servidor: eu não arbitro conflito interno
 de comunidade. Se o registro em si for ilegal ou abusivo, aí sim fale comigo pelo
@@ -237,7 +241,7 @@ caso em que vale o foro do seu domicílio, como manda o CDC.
 
 # Terms of Service — CyreneBot
 
-**Last updated: November 27, 2026.** *(Portuguese is the version written for the bot's users; this
+**Last updated: November 30, 2026.** *(Portuguese is the version written for the bot's users; this
 English translation says the same things.)*
 
 CyreneBot is a Discord bot about the game Honkai: Star Rail, maintained by `HEITOR OLIVEIRA RAMOS`
@@ -397,9 +401,13 @@ outdated, incomplete or simply wrong. Check in game before spending resources.
 
 ## 6. Moderation in servers
 
-`/avisar` and the moderation commands are the **server's** tool, operated by that server's
-moderators. Who issues a warning, who configures it and what is done about it is that team's call —
-the bot only keeps the record.
+`/avisar`, moderation commands and **optional conversational server powers** (emotes, 30-day
+indexed search, cosmetic roles, channels/events and conversational moderation — all OFF by default
+until enabled in `cyrene.expressopompom.com`) are the **server's** tool, operated by that server's
+team. Mutating or moderation actions requested via chat require Discord permissions for both the bot
+and the requester plus explicit confirmation via Discord buttons (including review of any AI-drafted
+reason). Who issues a warning, who confirms, who configures and what is done about it is that team's
+call — the bot only executes what was confirmed and keeps the record.
 
 Disagree with a warning? Take it up with that server's moderation: internal community disputes are
 not arbitrated here. If the record itself is illegal or abusive, then do get in touch through

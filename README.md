@@ -1,6 +1,6 @@
 # Política de Privacidade — CyreneBot
 
-**Última atualização: 27 de novembro de 2026.** *(English version below / versão em inglês no fim.)*
+**Última atualização: 30 de novembro de 2026.** *(English version below / versão em inglês no fim.)*
 
 CyreneBot é um bot do Discord sobre o jogo Honkai: Star Rail. Esta página explica, sem rodeio, o
 que ele guarda sobre você, por quanto tempo, com quem isso é compartilhado, como pedir a exclusão
@@ -27,7 +27,9 @@ As regras de uso do bot estão nos [Termos de Serviço](TERMOS.md).
 | Votos em respostas (👍/👎), IDs da pergunta e resposta, canal, servidor, votante, rota e data | Quando uma resposta é registrada e alguém vota | Avaliar a qualidade das respostas, sem copiar o texto para esses registros |
 | Advertências de moderação (`/avisar`) | Quando um moderador do servidor te adverte | Histórico de moderação daquele servidor. Guarda também quem aplicou a advertência |
 | Identidade Discord, servidores, permissões, sessão e tokens OAuth do dashboard | Quando você entra no painel com Discord | Confirmar quais servidores você pode administrar; tokens ficam somente na memória do backend |
-| Preferências da Cyrene por servidor e auditoria de alterações | Quando um administrador configura o bot pelo Discord ou painel | Aplicar a configuração e registrar autor, servidor, ação, data e resultado, sem copiar regras, mensagens ou segredos para a auditoria |
+| Preferências da Cyrene por servidor, poderes conversacionais e auditoria de alterações | Quando um administrador configura o bot pelo Discord ou painel, ou confirma uma ação da IA no servidor | Aplicar a configuração e registrar autor, servidor, ação, data e resultado, sem copiar regras, mensagens ou segredos para a auditoria |
+| Índice opt-in de histórico do servidor (texto visível, anexos resumidos, autor, canal e data — janela móvel de 30 dias) | Somente quando um administrador ativa explicitamente "Busca indexada no histórico" no painel (`cyrene.expressopompom.com`) para canais autorizados | Permitir buscas de histórico por conversa respeitando permissões de leitura (`VIEW_CHANNEL` + `MESSAGE_HISTORY`). Sincronizado em edições/exclusões, podado em 30 dias, apagado na hora ao desligar/excluir canal, apagado por autor em `/apagar-meus-dados` e fora dos backups |
+| Ações pendentes de confirmação da IA (tipo, resumo, motivo redigido, IDs do solicitante e do servidor) | Quando um membro autorizado pede uma ação mutável ou de moderação por conversa | Exibir o card com os botões Confirmar / Editar motivo / Cancelar, revalidar permissões no clique e impedir execução acidental. Expira em 10 minutos, podado em 30 dias, apagado em `/apagar-meus-dados` e fora dos backups |
 | Política de IA, consumo agregado e recibos técnicos de atendimento | Quando a IA é solicitada ou o operador altera a política | Aplicar franquias, evitar cobrança duplicada e reconciliar entregas, sem gravar conteúdo de conversa nesses registros |
 
 O catálogo público do jogo (personagens, relíquias, banners, materiais) não é um perfil de usuário.
@@ -56,6 +58,16 @@ IDs que já têm notas de build; esse fluxo não enumera todos os membros.
 
 **A permissão de leitura de quem pede um resumo não é consentimento individual dos autores.**
 Não mencionar o bot não impede essas leituras de contexto.
+
+Se um administrador habilitar explicitamente **Busca indexada no histórico (30 dias)** no painel
+(`cyrene.expressopompom.com`), o bot passa a manter um índice de texto das mensagens nos canais
+escolhidos (sempre excluindo canais silenciados em `/permissoes`), incluindo um carregamento inicial
+em segundo plano de até 1.000 mensagens recentes (últimos 30 dias) por canal incluído. Edições e
+exclusões de mensagens (individuais, em massa ou por remoção de canal) atualizam ou apagam o índice
+em tempo real. Desligar o recurso ou retirar um canal no painel apaga imediatamente as mensagens
+correspondentes; as buscas sempre conferem se o solicitante e o bot têm `VIEW_CHANNEL` e
+`MESSAGE_HISTORY` em cada canal. Todos os poderes conversacionais do servidor (emotes, busca
+indexada, cargos cosméticos, canais/eventos e moderação) começam **desligados por padrão**.
 
 ### Painel administrativo e franquia de IA
 
@@ -199,13 +211,13 @@ de conta e UID substituídos. Esses diagnósticos não incluem os identificadore
 
 ## 3. Por quanto tempo
 
-- **Conversas guardadas, caches e memórias aprendidas:** o código agenda uma poda diária dos
-  registros com mais de 30 dias. Trocas usam a data de criação; memórias aprendidas, a última
+- **Conversas guardadas, caches, índice opt-in de histórico, ações pendentes e memórias aprendidas:** o código agenda uma poda diária dos
+  registros com mais de 30 dias. Trocas, histórico indexado e ações pendentes usam a data de criação; memórias aprendidas, a última
   atualização; sessões encerradas, a data de encerramento (ou de início, se ela faltar). A linha
   de uma sessão ativa não entra nessa poda. Registros que passam do limite entre execuções
   aguardam a próxima; falha ou indisponibilidade pode atrasar a exclusão. Não é um máximo exato
   de 30 dias. A recuperação das memórias aprendidas deixa de usar entradas sem atualização há
-  mais de 30 dias.
+  mais de 30 dias. Desligar a busca indexada ou remover o bot do servidor apaga o índice imediatamente.
 - **Perfil, UID, memória manual, notas e histórico de builds, preferências de aprendizagem e
   registros de votos/IDs de respostas:** ficam fora da poda diária de 30 dias. O comando de
   exclusão remove os dados vinculados ao seu perfil e seus votos, conforme a seção 5; os IDs de
@@ -369,6 +381,7 @@ seus dados. Na prática, sem pedir nada a ninguém:
 `/apagar-meus-dados` abre um formulário com a prévia e uma caixa de confirmação. Sem marcar a
 caixa, nada é apagado. Confirmando, a exclusão não tem desfazer: remove perfil, nome guardado, UID,
 memória manual e aprendida, preferências e recibos de aprendizagem, sessões e trocas vinculadas,
+mensagens suas no índice opt-in de histórico do servidor, ações pendentes que você solicitou,
 notas e histórico de builds, o endgame, o resumo e os Universos lidos da HoYoLAB pro seu UID
 (inclusive o de quem divide o mesmo UID com você), seus votos e rascunhos. Guias e tier lists publicadas são anonimizadas;
 advertências de moderação permanecem. Caches e IDs de respostas sem vínculo direto com o perfil
@@ -395,8 +408,9 @@ independente). Cópias de segurança são feitas diariamente no servidor e rodad
 14 dias; o responsável também pode manter cópias locais de redundância em seu computador pessoal
 (até 7 cópias mais recentes), com as mesmas exclusões de conteúdo abaixo.
 
-O `bot.sh` exclui dos dumps o conteúdo de sessões, trocas, cache, respostas paginadas, memórias
-aprendidas, recibos de aprendizagem e memórias manuais por escopo. A memória manual antiga
+O `bot.sh` (e o helper `cyrene-backup`) exclui dos dumps o conteúdo de sessões, trocas, cache,
+respostas paginadas, memórias aprendidas, recibos de aprendizagem, memórias manuais por escopo,
+índice opt-in de histórico do servidor e ações pendentes de confirmação. A memória manual antiga
 preservada no perfil continua sujeita ao backup do perfil. Políticas, contadores, recibos de
 franquia e auditorias permanecem nos dumps para preservar limites e rastreabilidade; sessões e
 tokens OAuth não são persistidos.
@@ -428,7 +442,7 @@ verdade o que é guardado, por quanto tempo ou com quais provedores é compartil
 
 # Privacy Policy — CyreneBot
 
-**Last updated: November 27, 2026.** *(Portuguese is the version written for the bot's users; this
+**Last updated: November 30, 2026.** *(Portuguese is the version written for the bot's users; this
 English translation says the same things.)*
 
 CyreneBot is a Discord bot about the game Honkai: Star Rail. This page explains what it stores about
@@ -453,7 +467,9 @@ The rules for using the bot are in the [Terms of Service](TERMOS.md).
 | Answer votes (👍/👎), question and answer IDs, channel, server, voter, route and timestamp | When an answer is registered and someone votes | Assess answer quality, without copying message text into these records |
 | Moderation warnings (`/avisar`) | When a server moderator warns you | That server's moderation history. It also records which moderator issued it |
 | Discord identity, servers, permissions, dashboard session and OAuth tokens | When you sign in to the dashboard with Discord | Confirm which servers you may administer; tokens stay only in backend memory |
-| Per-server Cyrene preferences and change audits | When an administrator configures the bot through Discord or the dashboard | Apply configuration and record actor, server, action, time and outcome, without copying rules, messages or secrets into the audit |
+| Per-server Cyrene preferences, conversational server powers and change audits | When an administrator configures the bot through Discord or the dashboard, or confirms an AI server action | Apply configuration and record actor, server, action, time and outcome, without copying rules, messages or secrets into the audit |
+| Opt-in server history index (visible text, attachment summary, author, channel and timestamp — 30-day rolling window) | Only when a server administrator explicitly enables "Indexed history search" in the dashboard (`cyrene.expressopompom.com`) for allowed channels | Enable conversational history search respecting channel read permissions (`VIEW_CHANNEL` + `MESSAGE_HISTORY`). Synced on edits/deletes, pruned at 30 days, purged immediately when disabled or a channel is removed, deleted per author by `/apagar-meus-dados`, and excluded from backups |
+| Pending AI confirmation actions (type, summary, drafted reason, requester and guild IDs) | When an authorized member requests a mutating or moderation action via chat | Render the Confirm / Edit Reason / Cancel buttons, re-verify permissions on click and prevent accidental execution. Expires in 10 minutes, pruned at 30 days, deleted by `/apagar-meus-dados`, and excluded from backups |
 | AI policy, aggregate usage and technical request receipts | When AI is requested or the operator changes a policy | Enforce allowances, prevent duplicate accounting and reconcile deliveries, without storing conversation content in these records |
 
 The public game catalog (characters, relics, banners, materials) is not a user profile.
@@ -481,6 +497,16 @@ have build scores; this flow does not enumerate all members.
 
 **The requester's reading permission is not individual consent from the authors.** Not mentioning
 the bot does not prevent these context reads.
+
+If a server administrator explicitly enables **Indexed history search (30 days)** in the dashboard
+(`cyrene.expressopompom.com`), the bot maintains a rolling text index of messages in the chosen
+channels (always excluding channels muted in `/permissoes`), including a rate-limited background
+backfill of up to 1,000 recent messages (last 30 days) per included channel. Message edits and
+deletions (single, bulk or channel deletion) update or remove entries in real time. Turning the
+feature off or excluding a channel purges the corresponding rows immediately; every search checks
+that both the requester and the bot hold `VIEW_CHANNEL` and `MESSAGE_HISTORY` on each channel.
+All conversational server powers (emotes, indexed search, cosmetic roles, channels/events and
+moderation) default to **OFF**.
 
 ### Administrative dashboard and AI allowance
 
@@ -623,12 +649,12 @@ do not include known owner identifiers or game UIDs.
 
 ## 3. How long it is kept
 
-- **Stored conversations, caches and learned memories:** the code schedules daily pruning of
-  records older than 30 days. Exchanges use creation time; learned memories, their last update;
+- **Stored conversations, caches, opt-in history index, pending actions and learned memories:** the code schedules daily pruning of
+  records older than 30 days. Exchanges, indexed history and pending actions use creation time; learned memories, their last update;
   closed sessions, their closing time (or start time if absent). An active session row is excluded
   from this pruning. Records crossing the limit between runs await the next run; failure or downtime
   can delay deletion. This is not an exact 30-day maximum. Learned-memory retrieval stops using
-  entries that have not been updated for more than 30 days.
+  entries that have not been updated for more than 30 days. Disabling indexed search or removing the bot purges the index immediately.
 - **Profile, UID, manual memory, build scores and history, learning preferences and vote/answer-ID
   records:** excluded from daily 30-day pruning. The deletion command removes profile-linked data
   and your votes as described in section 5; question/answer IDs, channel, server and route without
@@ -794,7 +820,8 @@ about how your data is used. In practice, without asking anyone:
 
 `/apagar-meus-dados` opens a form with a preview and a confirmation checkbox. Leaving it unchecked
 deletes nothing. Confirming performs irreversible deletion of your profile, stored name, UID, manual
-and learned memory, learning preferences and receipts, linked sessions and exchanges, build scores
+and learned memory, learning preferences and receipts, linked sessions and exchanges,
+your messages in any opt-in server history index, pending actions you requested, build scores
 and history, the endgame, summary and Universes read from HoYoLAB for your UID (including that of
 anyone sharing the same UID), your votes and drafts. Published guides and tier lists are anonymized; moderation
 warnings remain. Caches and answer IDs without a direct profile link are not deleted by this command;
@@ -821,8 +848,9 @@ audit). Backups run daily on the server and are rotated out after 14 days; the o
 keep local redundancy copies on their personal computer (up to 7 most recent copies), subject to
 the same content exclusions below.
 
-`bot.sh` excludes the content of sessions, exchanges, cache, paged answers, learned memories,
-learning receipts and scoped manual memories from dumps. Old manual memory preserved in the
+`bot.sh` (and the `cyrene-backup` helper) excludes the content of sessions, exchanges, cache,
+paged answers, learned memories, learning receipts, scoped manual memories, opt-in server history
+index and pending confirmation actions from dumps. Old manual memory preserved in the
 profile remains subject to profile backups. Policies, counters, allowance receipts and audits
 remain in dumps to preserve limits and traceability; OAuth sessions and tokens are not persisted.
 
