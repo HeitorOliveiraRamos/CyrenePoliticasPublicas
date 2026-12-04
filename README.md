@@ -1,6 +1,6 @@
 # Política de Privacidade — CyreneBot
 
-**Última atualização: 30 de novembro de 2026.** *(English version below / versão em inglês no fim.)*
+**Última atualização: 4 de dezembro de 2026.** *(English version below / versão em inglês no fim.)*
 
 CyreneBot é um bot do Discord sobre o jogo Honkai: Star Rail. Esta página explica, sem rodeio, o
 que ele guarda sobre você, por quanto tempo, com quem isso é compartilhado, como pedir a exclusão
@@ -55,6 +55,15 @@ cargos e datas de entrada/criação, e informações dos canais visíveis e do s
 compor o contexto. Para o `/rank` do servidor, o bot verifica se os jogadores estão no servidor
 e consulta os apelidos dos
 IDs que já têm notas de build; esse fluxo não enumera todos os membros.
+
+Quando alguém pede por conversa uma ação, uma busca ou uma informação sobre um membro citado só pelo
+nome (por exemplo, silenciar alguém, procurar as mensagens de um autor ou perguntar quem é), o bot
+procura no Discord quem tem o nome começando assim e, para ver quem está na conversa, lê as últimas
+100 mensagens do canal atual. Dessas mensagens usa só quem escreveu, quando e quem foi mencionado,
+não o texto; essa leitura só acontece se quem pediu puder ler o histórico do canal. Se o nome não
+bastar para saber quem é, vão para o modelo configurado o nome de exibição, o nome de usuário, o ID
+e há quanto tempo falaram os candidatos (até 8) ou, sem nenhum, até 20 pessoas recentes do canal.
+Essa consulta não grava nada no banco.
 
 **A permissão de leitura de quem pede um resumo não é consentimento individual dos autores.**
 Não mencionar o bot não impede essas leituras de contexto.
@@ -442,7 +451,7 @@ verdade o que é guardado, por quanto tempo ou com quais provedores é compartil
 
 # Privacy Policy — CyreneBot
 
-**Last updated: November 30, 2026.** *(Portuguese is the version written for the bot's users; this
+**Last updated: December 4, 2026.** *(Portuguese is the version written for the bot's users; this
 English translation says the same things.)*
 
 CyreneBot is a Discord bot about the game Honkai: Star Rail. This page explains what it stores about
@@ -494,6 +503,15 @@ include third-party speech and be sent to the model. Information about mentioned
 names, roles and join/account-creation dates, and information about visible channels and the server
 can also form context. Server `/rank` checks server membership and nicknames for IDs that already
 have build scores; this flow does not enumerate all members.
+
+When someone asks in chat for an action, a search or information about a member named only by name
+(for example, muting someone, searching one author's messages or asking who they are), the bot asks
+Discord for members whose name starts that way and, to see who is part of the conversation, reads
+the latest 100 messages of the current channel. From those messages it uses only who wrote, when,
+and who was mentioned, not the text; this read happens only if the requester can read the channel
+history. If the name is not enough to tell who is meant, the display name, username, ID and time
+since they last spoke of the candidates (up to 8) or, with none, of up to 20 recent people in the
+channel are sent to the configured model. This lookup writes nothing to the database.
 
 **The requester's reading permission is not individual consent from the authors.** Not mentioning
 the bot does not prevent these context reads.
