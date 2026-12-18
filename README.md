@@ -1,6 +1,6 @@
 # Política de Privacidade — CyreneBot
 
-**Última atualização: 4 de dezembro de 2026.** *(English version below / versão em inglês no fim.)*
+**Última atualização: 18 de dezembro de 2026.** *(English version below / versão em inglês no fim.)*
 
 CyreneBot é um bot do Discord sobre o jogo Honkai: Star Rail. Esta página explica, sem rodeio, o
 que ele guarda sobre você, por quanto tempo, com quem isso é compartilhado, como pedir a exclusão
@@ -31,6 +31,7 @@ As regras de uso do bot estão nos [Termos de Serviço](TERMOS.md).
 | Preferências da Cyrene por servidor, poderes conversacionais e auditoria de alterações | Quando um administrador configura o bot pelo Discord ou painel, ou confirma uma ação da IA no servidor | Aplicar a configuração e registrar autor, servidor, ação, data e resultado, sem copiar regras, mensagens ou segredos para a auditoria |
 | Índice opt-in de histórico do servidor (texto visível, anexos resumidos, autor, canal e data — janela móvel de 30 dias) | Somente quando um administrador ativa explicitamente "Busca indexada no histórico" no painel (`cyrene.expressopompom.com`) para canais autorizados | Permitir buscas de histórico por conversa respeitando permissões de leitura (`VIEW_CHANNEL` + `MESSAGE_HISTORY`). Sincronizado em edições/exclusões, podado em 30 dias, apagado na hora ao desligar/excluir canal, apagado por autor em `/apagar-meus-dados` e fora dos backups |
 | Ações pendentes de confirmação da IA (tipo, resumo, motivo redigido, IDs do solicitante e do servidor) | Quando um membro autorizado pede uma ação mutável ou de moderação por conversa | Exibir o card com os botões Confirmar / Editar motivo / Cancelar, revalidar permissões no clique e impedir execução acidental. Expira em 10 minutos, podado em 30 dias, apagado em `/apagar-meus-dados` e fora dos backups |
+| Automações do servidor (avisos agendados/recorrentes, sorteios e participantes, painéis de cargos, inscrições de eventos e participantes, cargos temporários e ações temporárias — IDs do servidor/canal/mensagem/usuário, conteúdo/embed, regras de cargo e prazos) | Somente quando um administrador ativa o poder correspondente no painel (`cyrene.expressopompom.com`) e um membro autorizado cria a automação ou um usuário clica para participar | Executar avisos programados, gerenciar sorteios, inscrições, painéis de cargos e expirar cargos/ações temporárias. Registros encerrados/resolvidos são podados após 30 dias (painéis de cargos ficam ativos até remoção); removidos ao retirar o bot do servidor, apagáveis por usuário em `/apagar-meus-dados`, e registros temporários/efêmeros ficam fora dos backups |
 | Política de IA, consumo agregado e recibos técnicos de atendimento | Quando a IA é solicitada ou o operador altera a política | Aplicar franquias, evitar cobrança duplicada e reconciliar entregas, sem gravar conteúdo de conversa nesses registros |
 
 O catálogo público do jogo (personagens, relíquias, banners, materiais) não é um perfil de usuário.
@@ -49,13 +50,24 @@ No servidor, quem pede precisa poder ver o canal e ler seu histórico. As regras
 também se aplicam; sem bloqueio configurado, permitem o uso. O resumo é efêmero, visível só a quem
 pediu, e essa função não grava o histórico consultado no banco do bot.
 
-Uma resposta pode também consultar até quatro mensagens recentes do canal para entender a conversa
+Uma resposta pode também consultar até 10 mensagens recentes do canal para entender a conversa
 ao redor, sob demanda e com verificação das permissões de leitura do solicitante. Esse contexto pode
 conter falas de terceiros e ser enviado ao modelo. Informações de membros citados, como nome,
-cargos e datas de entrada/criação, e informações dos canais visíveis e do servidor também podem
-compor o contexto. Para o `/rank` do servidor, o bot verifica se os jogadores estão no servidor
+cargos, datas de entrada/criação e a memória manual de servidor (quando marcada como compartilhável
+pelo próprio membro), bem como informações dos canais visíveis e do servidor também podem compor o
+contexto. Para o `/rank` do servidor, o bot verifica se os jogadores estão no servidor
 e consulta os apelidos dos
 IDs que já têm notas de build; esse fluxo não enumera todos os membros.
+
+Se um administrador habilitar explicitamente **Contexto recente de conversa do canal** no painel
+(`cyrene.expressopompom.com`), o bot mantém **somente em memória RAM** (nunca gravado no banco de
+dados nem em backups) um buffer efêmero das últimas 80 mensagens (TTL de 30 minutos) de canais não
+silenciados em `/permissoes`, sincronizado em edições, exclusões e remoção de canal ou saída do
+servidor. Esse recorte só entra no contexto quando o pedido referencia a conversa ao redor (perguntas
+autossuficientes sobre HSR não recebem chat paralelo) e sempre confere `VIEW_CHANNEL` e
+`MESSAGE_HISTORY`. Em cadeias longas de respostas, o bot pode compartilhar o resumo conversacional
+do fio (em RAM, por até 2 horas, mantendo UIDs e memórias aprendidas estritamente privados por autor)
+e compactar turnos antigos em segundo plano usando o modelo de compactação configurado.
 
 Quando alguém pede por conversa uma ação, uma busca ou uma informação sobre um membro citado só pelo
 nome (por exemplo, silenciar alguém, procurar as mensagens de um autor ou perguntar quem é), o bot
@@ -63,7 +75,7 @@ procura no Discord quem tem o nome começando assim e, para ver quem está na co
 100 mensagens do canal atual. Dessas mensagens usa só quem escreveu, quando e quem foi mencionado,
 não o texto; essa leitura só acontece se quem pediu puder ler o histórico do canal. Se o nome não
 bastar para saber quem é, vão para o modelo configurado o nome de exibição, o nome de usuário, o ID
-e há quanto tempo falaram os candidatos (até 8) ou, sem nenhum, até 20 pessoas recentes do canal.
+e há quanto tempo falaram os candidatos (até 5) ou, sem nenhum, até 20 pessoas recentes do canal.
 Essa consulta não grava nada no banco.
 
 **A permissão de leitura de quem pede um resumo não é consentimento individual dos autores.**
@@ -77,7 +89,8 @@ exclusões de mensagens (individuais, em massa ou por remoção de canal) atuali
 em tempo real. Desligar o recurso ou retirar um canal no painel apaga imediatamente as mensagens
 correspondentes; as buscas sempre conferem se o solicitante e o bot têm `VIEW_CHANNEL` e
 `MESSAGE_HISTORY` em cada canal. Todos os poderes conversacionais do servidor (emotes, busca
-indexada, cargos cosméticos, canais/eventos e moderação) começam **desligados por padrão**.
+indexada, mensagens ricas, agendamentos, sorteios, painéis de cargos, inscrições, cargos cosméticos,
+canais/eventos, auditoria/triagem e moderação) começam **desligados por padrão**.
 
 ### Painel administrativo e franquia de IA
 
@@ -163,7 +176,11 @@ parâmetros serializados na própria URL, sem armazenamento no servidor.
 ### Memória manual por escopo
 
 A memória manual passa a ser ligada a você e ao servidor em que foi escrita; DMs têm escopo
-separado. O `/memoria` edita apenas o escopo atual. Memórias manuais antigas, sem origem de
+separado. O `/memoria` edita apenas o escopo atual. Em servidores, uma caixa de seleção (marcada por
+padrão, desmarcável a qualquer momento no `/memoria`) permite que a Cyrene também lembre da sua
+**memória manual daquele servidor** quando outro membro do mesmo servidor citar você em uma conversa
+com ela. Memórias de DM e memórias aprendidas automaticamente nunca são compartilhadas com terceiros.
+Memórias manuais antigas, sem origem de
 servidor identificável, ficam preservadas no perfil, mas isoladas da recuperação: não são
 atribuídas automaticamente a nenhuma guild nem à DM. Você pode escrever uma nova memória no
 escopo desejado; a exclusão do perfil remove também o texto antigo.
@@ -228,6 +245,14 @@ de conta e UID substituídos. Esses diagnósticos não incluem os identificadore
   aguardam a próxima; falha ou indisponibilidade pode atrasar a exclusão. Não é um máximo exato
   de 30 dias. A recuperação das memórias aprendidas deixa de usar entradas sem atualização há
   mais de 30 dias. Desligar a busca indexada ou remover o bot do servidor apaga o índice imediatamente.
+- **Automações do servidor (avisos agendados, sorteios, inscrições de eventos, cargos temporários,
+  ações temporárias e painéis de cargos):** avisos enviados/cancelados/falhos, sorteios encerrados/cancelados,
+  inscrições encerradas/canceladas e cargos/ações temporárias já resolvidos entram na poda diária
+  após 30 dias do encerramento ou resolução (ou da criação, se não houver data de fim), levando junto
+  as linhas de participantes por cascata. Itens ainda ativos (agendados, abertos ou em andamento) e
+  painéis de cargos permanecem até serem concluídos ou removidos; retirar a Cyrene do servidor apaga
+  todos os registros de automação daquele servidor, e `/apagar-meus-dados` remove os registros e
+  participações vinculados ao seu ID do Discord.
 - **Perfil, UID, memória manual, notas e histórico de builds, preferências de aprendizagem e
   registros de votos/IDs de respostas:** ficam fora da poda diária de 30 dias. O comando de
   exclusão remove os dados vinculados ao seu perfil e seus votos, conforme a seção 5; os IDs de
@@ -392,6 +417,8 @@ seus dados. Na prática, sem pedir nada a ninguém:
 caixa, nada é apagado. Confirmando, a exclusão não tem desfazer: remove perfil, nome guardado, UID,
 memória manual e aprendida, preferências e recibos de aprendizagem, sessões e trocas vinculadas,
 mensagens suas no índice opt-in de histórico do servidor, ações pendentes que você solicitou,
+registros e participações suas em automações do servidor (avisos agendados, sorteios, painéis de cargos,
+inscrições de eventos, cargos e ações temporárias),
 notas e histórico de builds, o endgame, o resumo e os Universos lidos da HoYoLAB pro seu UID
 (inclusive o de quem divide o mesmo UID com você), seus votos e rascunhos. Guias e tier lists publicadas são anonimizadas;
 advertências de moderação permanecem. Caches e IDs de respostas sem vínculo direto com o perfil
@@ -420,7 +447,9 @@ independente). Cópias de segurança são feitas diariamente no servidor e rodad
 
 O `bot.sh` (e o helper `cyrene-backup`) exclui dos dumps o conteúdo de sessões, trocas, cache,
 respostas paginadas, memórias aprendidas, recibos de aprendizagem, memórias manuais por escopo,
-índice opt-in de histórico do servidor e ações pendentes de confirmação. A memória manual antiga
+índice opt-in de histórico do servidor, ações pendentes de confirmação e registros efêmeros de
+automações (avisos agendados, sorteios e participantes, inscrições de eventos e participantes,
+cargos temporários e ações temporárias). A memória manual antiga
 preservada no perfil continua sujeita ao backup do perfil. Políticas, contadores, recibos de
 franquia e auditorias permanecem nos dumps para preservar limites e rastreabilidade; sessões e
 tokens OAuth não são persistidos.
@@ -452,7 +481,7 @@ verdade o que é guardado, por quanto tempo ou com quais provedores é compartil
 
 # Privacy Policy — CyreneBot
 
-**Last updated: December 4, 2026.** *(Portuguese is the version written for the bot's users; this
+**Last updated: December 18, 2026.** *(Portuguese is the version written for the bot's users; this
 English translation says the same things.)*
 
 CyreneBot is a Discord bot about the game Honkai: Star Rail. This page explains what it stores about
@@ -481,6 +510,7 @@ The rules for using the bot are in the [Terms of Service](TERMOS.md).
 | Per-server Cyrene preferences, conversational server powers and change audits | When an administrator configures the bot through Discord or the dashboard, or confirms an AI server action | Apply configuration and record actor, server, action, time and outcome, without copying rules, messages or secrets into the audit |
 | Opt-in server history index (visible text, attachment summary, author, channel and timestamp — 30-day rolling window) | Only when a server administrator explicitly enables "Indexed history search" in the dashboard (`cyrene.expressopompom.com`) for allowed channels | Enable conversational history search respecting channel read permissions (`VIEW_CHANNEL` + `MESSAGE_HISTORY`). Synced on edits/deletes, pruned at 30 days, purged immediately when disabled or a channel is removed, deleted per author by `/apagar-meus-dados`, and excluded from backups |
 | Pending AI confirmation actions (type, summary, drafted reason, requester and guild IDs) | When an authorized member requests a mutating or moderation action via chat | Render the Confirm / Edit Reason / Cancel buttons, re-verify permissions on click and prevent accidental execution. Expires in 10 minutes, pruned at 30 days, deleted by `/apagar-meus-dados`, and excluded from backups |
+| Server automations (scheduled/recurring notices, giveaways and entrants, role panels, event signups and participants, temporary roles and temporary actions — guild/channel/message/user IDs, text/embed payload, role rules and schedules) | Only when a server administrator enables the corresponding power in the dashboard (`cyrene.expressopompom.com`) and an authorized member creates an automation or a user clicks to participate | Deliver scheduled notices, run giveaways, event signups, self-service role panels, and expire temporary roles/actions. Completed/resolved rows are pruned 30 days after completion (role panels stay while active on the server); purged when the bot leaves the server, removable per user via `/apagar-meus-dados`, and ephemeral automation tables are excluded from backups |
 | AI policy, aggregate usage and technical request receipts | When AI is requested or the operator changes a policy | Enforce allowances, prevent duplicate accounting and reconcile deliveries, without storing conversation content in these records |
 
 The public game catalog (characters, relics, banners, materials) is not a user profile.
@@ -499,12 +529,23 @@ In a server, the requester must be able to view the channel and read its history
 rules also apply; use is allowed unless a block is configured. The summary is ephemeral, visible
 only to the requester, and this feature does not save the fetched history in the bot's database.
 
-A response may also fetch up to four recent channel messages to understand the surrounding
+A response may also fetch up to 10 recent channel messages to understand the surrounding
 conversation, on demand and with the requester's reading permissions checked. This context can
 include third-party speech and be sent to the model. Information about mentioned members, such as
-names, roles and join/account-creation dates, and information about visible channels and the server
-can also form context. Server `/rank` checks server membership and nicknames for IDs that already
+names, roles, join/account-creation dates, and their server manual memory (when enabled for sharing
+by that member), as well as information about visible channels and the server can also form context.
+Server `/rank` checks server membership and nicknames for IDs that already
 have build scores; this flow does not enumerate all members.
+
+If a server administrator explicitly enables **Recent channel conversation context** in the dashboard
+(`cyrene.expressopompom.com`), the bot keeps **strictly in RAM** (never written to the database or
+backups) an ephemeral buffer of up to 80 recent messages (30-minute TTL) from channels not muted in
+`/permissoes`, synced on edits, deletions, channel removal, and server leave. This excerpt is attached
+only when a mention references the surrounding conversation (standalone HSR questions receive no
+ambient chat) and always verifies `VIEW_CHANNEL` and `MESSAGE_HISTORY`. In long reply chains, the
+bot may share conversational thread state across participants in RAM (up to 2 hours, while keeping
+UIDs and learned memories strictly isolated per caller) and compact older turns in the background
+using the configured compaction model.
 
 When someone asks in chat for an action, a search or information about a member named only by name
 (for example, muting someone, searching one author's messages or asking who they are), the bot asks
@@ -512,7 +553,7 @@ Discord for members whose name starts that way and, to see who is part of the co
 the latest 100 messages of the current channel. From those messages it uses only who wrote, when,
 and who was mentioned, not the text; this read happens only if the requester can read the channel
 history. If the name is not enough to tell who is meant, the display name, username, ID and time
-since they last spoke of the candidates (up to 8) or, with none, of up to 20 recent people in the
+since they last spoke of the candidates (up to 5) or, with none, of up to 20 recent people in the
 channel are sent to the configured model. This lookup writes nothing to the database.
 
 **The requester's reading permission is not individual consent from the authors.** Not mentioning
@@ -525,8 +566,9 @@ backfill of up to 1,000 recent messages (last 30 days) per included channel. Mes
 deletions (single, bulk or channel deletion) update or remove entries in real time. Turning the
 feature off or excluding a channel purges the corresponding rows immediately; every search checks
 that both the requester and the bot hold `VIEW_CHANNEL` and `MESSAGE_HISTORY` on each channel.
-All conversational server powers (emotes, indexed search, cosmetic roles, channels/events and
-moderation) default to **OFF**.
+All conversational server powers (emotes, indexed search, rich messages, schedules, giveaways,
+role panels, signups, cosmetic roles, channels/events, moderation audit/triage and moderation)
+default to **OFF**.
 
 ### Administrative dashboard and AI allowance
 
@@ -612,7 +654,10 @@ in the URL itself, with zero server-side storage.
 ### Manual memory by scope
 
 Manual memory becomes linked to you and the server where it was written; DMs have a separate
-scope. `/memoria` edits only the current scope. Old manual memories without an identifiable
+scope. `/memoria` edits only the current scope. Inside servers, a checkbox (enabled by default and
+toggleable anytime in `/memoria`) lets Cyrene also use your **manual memory for that server** when
+another member of the same server mentions you in conversation with her. DM memories and
+automatically learned memories are never shared with third parties. Old manual memories without an identifiable
 server origin are preserved in the profile but isolated from retrieval: they are not automatically
 assigned to any guild or DM. You may write new memory in the desired scope; deleting the profile
 also removes the old text.
@@ -675,6 +720,12 @@ do not include known owner identifiers or game UIDs.
   from this pruning. Records crossing the limit between runs await the next run; failure or downtime
   can delay deletion. This is not an exact 30-day maximum. Learned-memory retrieval stops using
   entries that have not been updated for more than 30 days. Disabling indexed search or removing the bot purges the index immediately.
+- **Server automations (scheduled notices, giveaways, event signups, temporary roles, temporary actions
+  and role panels):** sent/cancelled/failed notices, ended/cancelled giveaways and signups, and
+  resolved temporary roles or actions are pruned daily 30 days after completion or resolution (or
+  creation if no completion timestamp exists), cascading participant rows. Active items and role
+  panels stay until completed or removed; removing Cyrene from a server purges all automation rows
+  for that server, and `/apagar-meus-dados` deletes records and participations linked to your Discord ID.
 - **Profile, UID, manual memory, build scores and history, learning preferences and vote/answer-ID
   records:** excluded from daily 30-day pruning. The deletion command removes profile-linked data
   and your votes as described in section 5; question/answer IDs, channel, server and route without
@@ -841,7 +892,9 @@ about how your data is used. In practice, without asking anyone:
 `/apagar-meus-dados` opens a form with a preview and a confirmation checkbox. Leaving it unchecked
 deletes nothing. Confirming performs irreversible deletion of your profile, stored name, UID, manual
 and learned memory, learning preferences and receipts, linked sessions and exchanges,
-your messages in any opt-in server history index, pending actions you requested, build scores
+your messages in any opt-in server history index, pending actions you requested, your server
+automation records and participations (scheduled notices, giveaways, role panels, event signups,
+temporary roles and temporary actions), build scores
 and history, the endgame, summary and Universes read from HoYoLAB for your UID (including that of
 anyone sharing the same UID), your votes and drafts. Published guides and tier lists are anonymized; moderation
 warnings remain. Caches and answer IDs without a direct profile link are not deleted by this command;
@@ -870,7 +923,8 @@ the same content exclusions below.
 
 `bot.sh` (and the `cyrene-backup` helper) excludes the content of sessions, exchanges, cache,
 paged answers, learned memories, learning receipts, scoped manual memories, opt-in server history
-index and pending confirmation actions from dumps. Old manual memory preserved in the
+index, pending confirmation actions and ephemeral automation tables (scheduled notices, giveaways
+and entrants, event signups and participants, temporary roles and temporary actions) from dumps. Old manual memory preserved in the
 profile remains subject to profile backups. Policies, counters, allowance receipts and audits
 remain in dumps to preserve limits and traceability; OAuth sessions and tokens are not persisted.
 
