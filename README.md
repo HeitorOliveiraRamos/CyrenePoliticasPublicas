@@ -1,6 +1,6 @@
 # Política de Privacidade — CyreneBot
 
-**Última atualização: 18 de dezembro de 2026.** *(English version below / versão em inglês no fim.)*
+**Última atualização: 19 de dezembro de 2026.** *(English version below / versão em inglês no fim.)*
 
 CyreneBot é um bot do Discord sobre o jogo Honkai: Star Rail. Esta página explica, sem rodeio, o
 que ele guarda sobre você, por quanto tempo, com quem isso é compartilhado, como pedir a exclusão
@@ -25,7 +25,6 @@ As regras de uso do bot estão nos [Termos de Serviço](TERMOS.md).
 | Evidências factuais e fontes sobre o jogo | Quando uma consulta elegível sobre HSR encontra informação reutilizável | Cache de evidências, sem compartilhar a resposta personalizada. Entradas antigas de respostas deixam de ser usadas e seguem a poda da seção 3 |
 | Nota das suas builds, apelido no jogo, e a build de cada personagem da vitrine como estava quando foi vista: nível, eidolon, cone de luz, relíquias, atributos e a roupa que ela veste | Quando você, ou alguém apontando pra você, roda o `/build` ou o `/perfil`, e quando o dono do bot relê de uma vez as vitrines dos UIDs vinculados | Montar o card (com a arte da roupa vestida) e o ranking do `/rank`; recalcular sua nota quando os pesos da avaliação mudam; avaliar no `/build` uma personagem que já saiu da vitrine (a build salva continua visível pra quem rodar `/build` sobre você, com a data em que foi vista); e dizer à IA quais personagens a conta tem, com eidolon e cone, ao sugerir times |
 | Guias (`/guia`) e tier lists (`/tierlist`) que você escreve, com as imagens que você mesma envia | Enquanto você usa esses comandos | São o conteúdo que você está criando; ficam ligados a você pra você poder editar e continuar de onde parou |
-| Votos em respostas (👍/👎), IDs da pergunta e resposta, canal, servidor, votante, rota e data | Quando uma resposta é registrada e alguém vota | Avaliar a qualidade das respostas, sem copiar o texto para esses registros |
 | Advertências de moderação (`/avisar`) | Quando um moderador do servidor te adverte | Histórico de moderação daquele servidor. Guarda também quem aplicou a advertência |
 | Identidade Discord, servidores, permissões, sessão e tokens OAuth do dashboard | Quando você entra no painel com Discord | Confirmar quais servidores você pode administrar; tokens ficam somente na memória do backend |
 | Preferências da Cyrene por servidor, poderes conversacionais e auditoria de alterações | Quando um administrador configura o bot pelo Discord ou painel, ou confirma uma ação da IA no servidor | Aplicar a configuração e registrar autor, servidor, ação, data e resultado, sem copiar regras, mensagens ou segredos para a auditoria |
@@ -253,10 +252,9 @@ de conta e UID substituídos. Esses diagnósticos não incluem os identificadore
   painéis de cargos permanecem até serem concluídos ou removidos; retirar a Cyrene do servidor apaga
   todos os registros de automação daquele servidor, e `/apagar-meus-dados` remove os registros e
   participações vinculados ao seu ID do Discord.
-- **Perfil, UID, memória manual, notas e histórico de builds, preferências de aprendizagem e
-  registros de votos/IDs de respostas:** ficam fora da poda diária de 30 dias. O comando de
-  exclusão remove os dados vinculados ao seu perfil e seus votos, conforme a seção 5; os IDs de
-  perguntas/respostas, canal, servidor e rota sem vínculo direto com o perfil permanecem.
+- **Perfil, UID, memória manual, notas e histórico de builds e preferências de aprendizagem:** ficam
+  fora da poda diária de 30 dias. O comando de exclusão remove os dados vinculados ao seu perfil,
+  conforme a seção 5.
 - **Endgame lido da HoYoLAB:** fica enquanto o UID estiver vinculado com `/uid` e a temporada não
   tiver acabado há mais de 60 dias; em qualquer caso, nenhum registro passa de 120 dias desde a última
   leitura. Trocar o UID apaga os registros do antigo em até 15 minutos com o bot no ar (salvo se outra
@@ -390,7 +388,7 @@ cada configuração exige avaliação própria.
 
 Business, Enterprise, Edu e API não usam entradas/saídas para melhorar modelos por padrão, com
 regras próprias. Feedback voluntário enviado à OpenAI pode permitir uso da conversa associada
-mesmo após opt-out; isso não equivale ao voto guardado apenas no banco da Cyrene.
+mesmo após opt-out.
 ([Uso de dados para melhoria](https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance))
 
 **Sem treinamento não significa retenção zero.** A retenção depende do serviço, configuração e
@@ -422,8 +420,8 @@ mensagens suas no índice opt-in de histórico do servidor, ações pendentes qu
 registros e participações suas em automações do servidor (avisos agendados, sorteios, painéis de cargos,
 inscrições de eventos, cargos e ações temporárias),
 notas e histórico de builds, o endgame, o resumo e os Universos lidos da HoYoLAB pro seu UID
-(inclusive o de quem divide o mesmo UID com você), seus votos e rascunhos. Guias e tier lists publicadas são anonimizadas;
-advertências de moderação permanecem. Caches e IDs de respostas sem vínculo direto com o perfil
+(inclusive o de quem divide o mesmo UID com você) e seus rascunhos. Guias e tier lists publicadas são anonimizadas;
+advertências de moderação permanecem. Caches sem vínculo direto com o perfil
 não são apagados por esse comando; o conteúdo dos caches segue a poda da seção 3. O comando não
 apaga mensagens do Discord nem cópias mantidas por terceiros ou backups já existentes. Também
 não zera o consumo do servidor, nem remove seus recibos técnicos ou a auditoria de ações
@@ -483,7 +481,7 @@ verdade o que é guardado, por quanto tempo ou com quais provedores é compartil
 
 # Privacy Policy — CyreneBot
 
-**Last updated: December 18, 2026.** *(Portuguese is the version written for the bot's users; this
+**Last updated: December 19, 2026.** *(Portuguese is the version written for the bot's users; this
 English translation says the same things.)*
 
 CyreneBot is a Discord bot about the game Honkai: Star Rail. This page explains what it stores about
@@ -506,7 +504,6 @@ The rules for using the bot are in the [Terms of Service](TERMOS.md).
 | Factual game evidence and sources | When an eligible HSR query finds reusable information | An evidence cache, without sharing the personalized answer. Old answer entries are no longer used and follow section 3 pruning |
 | Your build scores, in-game nickname, and each showcased character's build as it was when last seen: level, eidolon, light cone, relics, stats and the outfit they wear | When you, or someone pointing at you, runs `/build` or `/perfil`, and when the bot owner re-reads the showcases of all linked UIDs at once | Drawing the card (with the art of the outfit worn) and the `/rank` leaderboard; recalculating your score when the rating weights change; rating on `/build` a character that has left the showcase (the saved build stays visible to anyone who runs `/build` on you, with the date it was seen); and telling the AI which characters the account has, with eidolon and light cone, when it suggests teams |
 | Guides (`/guia`) and tier lists (`/tierlist`) you write, including art you upload yourself | While you use those commands | It is the content you are creating; it stays linked to you so you can edit it and resume it |
-| Answer votes (👍/👎), question and answer IDs, channel, server, voter, route and timestamp | When an answer is registered and someone votes | Assess answer quality, without copying message text into these records |
 | Moderation warnings (`/avisar`) | When a server moderator warns you | That server's moderation history. It also records which moderator issued it |
 | Discord identity, servers, permissions, dashboard session and OAuth tokens | When you sign in to the dashboard with Discord | Confirm which servers you may administer; tokens stay only in backend memory |
 | Per-server Cyrene preferences, conversational server powers and change audits | When an administrator configures the bot through Discord or the dashboard, or confirms an AI server action | Apply configuration and record actor, server, action, time and outcome, without copying rules, messages or secrets into the audit |
@@ -728,10 +725,9 @@ do not include known owner identifiers or game UIDs.
   creation if no completion timestamp exists), cascading participant rows. Active items and role
   panels stay until completed or removed; removing Cyrene from a server purges all automation rows
   for that server, and `/apagar-meus-dados` deletes records and participations linked to your Discord ID.
-- **Profile, UID, manual memory, build scores and history, learning preferences and vote/answer-ID
-  records:** excluded from daily 30-day pruning. The deletion command removes profile-linked data
-  and your votes as described in section 5; question/answer IDs, channel, server and route without
-  a direct profile link remain.
+- **Profile, UID, manual memory, build scores and history, and learning preferences:** excluded
+  from daily 30-day pruning. The deletion command removes profile-linked data as described in
+  section 5.
 - **Endgame read from HoYoLAB:** kept while the UID is linked with `/uid` and the season has not
   ended more than 60 days ago; in any case, no record outlives 120 days since its last lookup.
   Changing the UID deletes the old one's records within 15 minutes while the bot is running (unless
@@ -868,7 +864,7 @@ each configuration requires its own assessment.
 
 Business, Enterprise, Edu and API inputs/outputs are not used for model improvement by default,
 under their own rules. Voluntary feedback submitted to OpenAI may allow use of its associated
-conversation even after opting out; this differs from a vote stored only in Cyrene's database.
+conversation even after opting out.
 ([Data use for improvement](https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance))
 
 **No training does not mean zero retention.** Retention depends on the service, configuration and
@@ -900,8 +896,8 @@ your messages in any opt-in server history index, pending actions you requested,
 automation records and participations (scheduled notices, giveaways, role panels, event signups,
 temporary roles and temporary actions), build scores
 and history, the endgame, summary and Universes read from HoYoLAB for your UID (including that of
-anyone sharing the same UID), your votes and drafts. Published guides and tier lists are anonymized; moderation
-warnings remain. Caches and answer IDs without a direct profile link are not deleted by this command;
+anyone sharing the same UID) and your drafts. Published guides and tier lists are anonymized; moderation
+warnings remain. Caches without a direct profile link are not deleted by this command;
 cache content follows section 3 pruning. The command does not delete Discord messages, third-party
 copies or existing backups. It also does not reset server usage or remove its technical receipts
 or administrative action audits; those follow section 3 retention. Use Contact for requests about
