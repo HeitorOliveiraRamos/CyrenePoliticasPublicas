@@ -343,10 +343,12 @@ provedores para gerar respostas e avaliar o funcionamento do bot em testes de mo
 essas respostas é diferente de o provedor usar o conteúdo para treinar ou melhorar seus modelos.
 
 O código suporta processamento local (Ollama e llama.cpp) e provedores externos opcionais
-(assinatura ChatGPT via Sign in with ChatGPT, API da OpenAI por chave e API Claude da Anthropic),
-conforme a configuração da instância. A API da OpenAI por chave é separada da assinatura ChatGPT,
-envia `store: false` (o que não garante ausência de retenção ou logs no provedor) e não habilita
-aprendizagem automática de memórias. Não há roteador externo separado via Vercel AI Gateway.
+(assinatura ChatGPT via Sign in with ChatGPT, API da OpenAI por chave, API Gemini do Google via
+Google AI Studio por chave e API Claude da Anthropic),
+conforme a configuração da instância. A API da OpenAI por chave e a API Gemini do Google são
+separadas da assinatura ChatGPT, enviam `store: false` (o que não garante ausência de retenção ou
+logs no provedor) e não habilitam aprendizagem automática de memórias. Não há roteador externo
+separado via Vercel AI Gateway.
 
 Se um provedor externo de geração for habilitado pelo responsável, ele
 poderá receber a pergunta, o histórico e o contexto necessário à resposta, inclusive os recortes
@@ -818,10 +820,12 @@ to generate answers and evaluate the bot's operation during model tests. Testing
 differs from a provider using the content to train or improve its models.
 
 The code supports local processing (Ollama and llama.cpp) and optional external providers
-(ChatGPT subscription via Sign in with ChatGPT, the OpenAI API via API key, and Anthropic's Claude API),
-depending on the instance configuration. The OpenAI API key integration is separate from the ChatGPT
-subscription, sends `store: false` (which does not guarantee absence of provider retention or logs),
-and does not enable automatic memory learning. There is no separate external router through Vercel AI Gateway.
+(ChatGPT subscription via Sign in with ChatGPT, the OpenAI API via API key, Google's Gemini API
+via Google AI Studio API key, and Anthropic's Claude API),
+depending on the instance configuration. The OpenAI API key and Google Gemini API integrations are
+separate from the ChatGPT subscription, send `store: false` (which does not guarantee absence of
+provider retention or logs), and do not enable automatic memory learning. There is no separate
+external router through Vercel AI Gateway.
 
 If an external generation provider is enabled by the operator, it may
 receive the question, history and context needed to answer, including third-party excerpts from
