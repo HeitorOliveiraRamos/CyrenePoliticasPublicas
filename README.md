@@ -80,6 +80,8 @@ Essa consulta não grava nada no banco.
 **A permissão de leitura de quem pede um resumo não é consentimento individual dos autores.**
 Não mencionar o bot não impede essas leituras de contexto.
 
+Em canais especificamente designados para **participação espontânea / avaliação em modo sombra (opt-in)**, o bot mantém **somente em memória RAM** (nunca gravado no banco de dados nem em backups) um recorte efêmero das últimas 25 mensagens (TTL de 30 minutos), sincronizado em tempo real em edições, exclusões e remoção do canal ou saída do servidor. Após uma breve pausa na conversa, um trecho recente desse canal é enviado ao modelo de decisão configurado (API Gemini Decisions do Google, em plano pago sem uso dos dados para treinamento) exclusivamente para avaliar se houve uma dúvida de Honkai: Star Rail sem resposta ou um chamado à Cyrene sem `@menção`. Enquanto estiver em **modo sombra**, o bot não publica nada no canal monitorado e registra o veredito da avaliação (pontuações calibradas, prévia curta e link da mensagem) em um canal privado de testes do operador para calibração.
+
 Se um administrador habilitar explicitamente **Busca indexada no histórico (30 dias)** no painel
 (`cyrene.expressopompom.com`), o bot passa a manter um índice de texto das mensagens nos canais
 escolhidos (sempre excluindo canais silenciados em `/permissoes`), incluindo um carregamento inicial
@@ -559,6 +561,8 @@ channel are sent to the configured model. This lookup writes nothing to the data
 
 **The requester's reading permission is not individual consent from the authors.** Not mentioning
 the bot does not prevent these context reads.
+
+In channels explicitly opted in for **spontaneous participation / shadow-mode evaluation**, the bot maintains **strictly in RAM** (never written to the database or backups) an ephemeral buffer of the latest 25 messages (30-minute TTL), synced in real time on edits, deletions, channel removal, and server leave. After a brief quiet window, a recent excerpt of that channel is sent to the configured decision model (Google's Gemini Decisions API on a paid, no-training tier) solely to evaluate whether a Honkai: Star Rail question went unanswered or someone addressed Cyrene without an `@mention`. While in **shadow mode**, the bot posts nothing in the monitored channel and logs the evaluation verdict (calibrated scores, short preview, and message jump link) to a private operator testing channel for calibration.
 
 If a server administrator explicitly enables **Indexed history search (30 days)** in the dashboard
 (`cyrene.expressopompom.com`), the bot maintains a rolling text index of messages in the chosen
