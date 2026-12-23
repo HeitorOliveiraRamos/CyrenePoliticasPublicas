@@ -1,6 +1,6 @@
 # Política de Privacidade — CyreneBot
 
-**Última atualização: 19 de dezembro de 2026.** *(English version below / versão em inglês no fim.)*
+**Última atualização: 23 de dezembro de 2026.** *(English version below / versão em inglês no fim.)*
 
 CyreneBot é um bot do Discord sobre o jogo Honkai: Star Rail. Esta página explica, sem rodeio, o
 que ele guarda sobre você, por quanto tempo, com quem isso é compartilhado, como pedir a exclusão
@@ -28,9 +28,9 @@ As regras de uso do bot estão nos [Termos de Serviço](TERMOS.md).
 | Advertências de moderação (`/avisar`) | Quando um moderador do servidor te adverte | Histórico de moderação daquele servidor. Guarda também quem aplicou a advertência |
 | Identidade Discord, servidores, permissões, sessão e tokens OAuth do dashboard | Quando você entra no painel com Discord | Confirmar quais servidores você pode administrar; tokens ficam somente na memória do backend |
 | Preferências da Cyrene por servidor, poderes conversacionais e auditoria de alterações | Quando um administrador configura o bot pelo Discord ou painel, ou confirma uma ação da IA no servidor | Aplicar a configuração e registrar autor, servidor, ação, data e resultado, sem copiar regras, mensagens ou segredos para a auditoria |
-| Índice opt-in de histórico do servidor (texto visível, anexos resumidos, autor, canal e data — janela móvel de 30 dias) | Somente quando um administrador ativa explicitamente "Busca indexada no histórico" no painel (`cyrene.expressopompom.com`) para canais autorizados | Permitir buscas de histórico por conversa respeitando permissões de leitura (`VIEW_CHANNEL` + `MESSAGE_HISTORY`). Sincronizado em edições/exclusões, podado em 30 dias, apagado na hora ao desligar/excluir canal, apagado por autor em `/apagar-meus-dados` e fora dos backups |
-| Ações pendentes de confirmação da IA (tipo, resumo, motivo redigido, IDs do solicitante e do servidor) | Quando um membro autorizado pede uma ação mutável ou de moderação por conversa | Exibir o card com os botões Confirmar / Editar motivo / Cancelar, revalidar permissões no clique e impedir execução acidental. Expira em 10 minutos, podado em 30 dias, apagado em `/apagar-meus-dados` e fora dos backups |
-| Automações do servidor (avisos agendados/recorrentes, sorteios e participantes, painéis de cargos, inscrições de eventos e participantes, cargos temporários e ações temporárias — IDs do servidor/canal/mensagem/usuário, conteúdo/embed, regras de cargo e prazos) | Somente quando um administrador ativa o poder correspondente no painel (`cyrene.expressopompom.com`) e um membro autorizado cria a automação ou um usuário clica para participar | Executar avisos programados, gerenciar sorteios, inscrições, painéis de cargos e expirar cargos/ações temporárias. Registros encerrados/resolvidos são podados após 30 dias (painéis de cargos ficam ativos até remoção); removidos ao retirar o bot do servidor, apagáveis por usuário em `/apagar-meus-dados`, e registros temporários/efêmeros ficam fora dos backups |
+| Índice opt-in de histórico do servidor (texto visível, anexos resumidos, autor, canal e data — janela móvel de 30 dias) | Somente quando um administrador ativa explicitamente "Busca indexada no histórico" no painel (`cyrene.expressopompom.com`) para canais autorizados | Permitir buscas de histórico por conversa respeitando permissões de leitura (`VIEW_CHANNEL` + `MESSAGE_HISTORY`). Sincronizado em edições/exclusões, podado em 30 dias, apagado na hora ao desligar/excluir canal, apagado por autor em `/apagar-meus-dados` e fora dos backups de rotina (veja a seção 6 sobre cópias integrais) |
+| Ações pendentes de confirmação da IA (tipo, resumo, motivo, IDs do solicitante, servidor, canal e, quando disponível, mensagem. Os parâmetros podem incluir IDs de cargos e dos membros afetados) | Quando alguém autorizado solicita uma alteração ou ação de moderação por conversa | Mostrar a confirmação e revalidar as permissões. O prazo para confirmar é de 10 minutos. O registro entra na poda diária após 30 dias e fica fora dos backups de rotina (seção 6). `/apagar-meus-dados` remove os pedidos que você fez. Se outra pessoa pediu a ação, use [Contato](#contato) para solicitar revisão |
+| Automações do servidor (avisos agendados/recorrentes, sorteios e participantes, painéis de cargos, inscrições de eventos e participantes, cargos temporários e ações temporárias — IDs do servidor/canal/mensagem/usuário, conteúdo/embed, regras de cargo e prazos) | Somente quando um administrador ativa o poder correspondente no painel (`cyrene.expressopompom.com`) e um membro autorizado cria a automação ou um usuário clica para participar | Executar avisos programados, gerenciar sorteios, inscrições, painéis de cargos e expirar cargos/ações temporárias. Registros encerrados/resolvidos são podados após 30 dias (painéis de cargos ficam ativos até remoção); removidos ao retirar o bot do servidor, apagáveis por usuário em `/apagar-meus-dados`, e os backups de rotina podem incluir painéis de cargos. Veja as exclusões e as cópias integrais na seção 6 |
 | Política de IA, consumo agregado e recibos técnicos de atendimento | Quando a IA é solicitada ou o operador altera a política | Aplicar franquias, evitar cobrança duplicada e reconciliar entregas, sem gravar conteúdo de conversa nesses registros |
 
 O catálogo público do jogo (personagens, relíquias, banners, materiais) não é um perfil de usuário.
@@ -56,7 +56,20 @@ cargos, datas de entrada/criação e a memória manual de servidor (quando marca
 pelo próprio membro), bem como informações dos canais visíveis e do servidor também podem compor o
 contexto. Para o `/rank` do servidor, o bot verifica se os jogadores estão no servidor
 e consulta os apelidos dos
-IDs que já têm notas de build; esse fluxo não enumera todos os membros.
+IDs que já têm notas de build. Esse fluxo não enumera todos os membros.
+
+Para listar os membros de um cargo, comparar dois cargos ou contar quais estão em uso ou vazios,
+a Cyrene pode pedir ao Discord a lista completa de membros do servidor, inclusive quem nunca falou
+com ela. A triagem de entradas recentes também pode consultar essa lista quando a administração
+habilita a função e quem pede tem permissão. A Cyrene cruza IDs, cargos e, na triagem, datas de
+entrada e criação de conta. O resultado pode incluir nomes, IDs e contagens, ir para o modelo
+configurado e aparecer na resposta no canal. A consulta não cria um cadastro permanente do
+servidor. As respostas e os registros de teste têm regras próprias de retenção (seções 2 e 3).
+
+Nos canais de anúncios configurados do Expresso Pom-Pom, a Cyrene usa publicações do jogo
+para responder a perguntas sobre HSR. Guarda o texto e os campos de texto dos embeds, IDs de
+canal, mensagem e referência, link, data, fonte e classificação. Não há campo de ID do autor
+nessa base, mas o texto pode identificar pessoas.
 
 Se um administrador habilitar explicitamente **Contexto recente de conversa do canal** no painel
 (`cyrene.expressopompom.com`), o bot mantém **somente em memória RAM** (nunca gravado no banco de
@@ -80,7 +93,15 @@ Essa consulta não grava nada no banco.
 **A permissão de leitura de quem pede um resumo não é consentimento individual dos autores.**
 Não mencionar o bot não impede essas leituras de contexto.
 
-Em canais especificamente designados para **participação espontânea / avaliação em modo sombra (opt-in)**, o bot mantém **somente em memória RAM** (nunca gravado no banco de dados nem em backups) um recorte efêmero das últimas 25 mensagens (TTL de 30 minutos), sincronizado em tempo real em edições, exclusões e remoção do canal ou saída do servidor. Após uma breve pausa na conversa, um trecho recente desse canal é enviado ao modelo de decisão configurado (API Gemini Decisions do Google, em plano pago sem uso dos dados para treinamento) exclusivamente para avaliar se houve uma dúvida de Honkai: Star Rail sem resposta ou um chamado à Cyrene sem `@menção`. Enquanto estiver em **modo sombra**, o bot não publica nada no canal monitorado e registra o veredito da avaliação (pontuações calibradas, prévia curta e link da mensagem) em um canal privado de testes do operador para calibração.
+Em canais especificamente designados para **participação espontânea / avaliação em modo sombra (opt-in)**, o bot mantém **somente em memória RAM** (nunca gravado no banco de dados nem em backups) um recorte efêmero das últimas 25 mensagens (TTL de 30 minutos), sincronizado em tempo real em edições, exclusões e remoção do canal ou saída do servidor. Após uma breve pausa na conversa, um trecho recente desse canal é enviado ao modelo de decisão configurado (API Gemini Decisions do Google, serviço externo descrito na seção 4) exclusivamente para avaliar se houve uma dúvida de Honkai: Star Rail sem resposta ou um chamado à Cyrene sem `@menção`. Enquanto estiver em **modo sombra**, o bot não publica nada no canal monitorado e registra o veredito da avaliação (pontuações calibradas, prévia curta e link da mensagem) no canal de testes configurado pelo operador para calibração.
+
+**Reações automáticas.** Em 23 de dezembro de 2026, a Cyrene estava configurada para
+reagir com emojis. Para decidir se reage, pode enviar ao Gemini Decisions do Google o nome do
+canal, nomes de exibição e trechos recentes, inclusive de quem não mencionou o bot. Sem uma lista
+de canais definida, a avaliação pode ocorrer em qualquer canal permitido pelas regras do bot e
+pelas permissões do Discord. O bot pode registrar o canal e o resultado da decisão. No modo de
+teste dessa função, em vez de reagir, pode enviar uma prévia, o nome do autor e o link da mensagem
+ao canal configurado para relatórios.
 
 Se um administrador habilitar explicitamente **Busca indexada no histórico (30 dias)** no painel
 (`cyrene.expressopompom.com`), o bot passa a manter um índice de texto das mensagens nos canais
@@ -180,7 +201,8 @@ A memória manual passa a ser ligada a você e ao servidor em que foi escrita; D
 separado. O `/memoria` edita apenas o escopo atual. Em servidores, uma caixa de seleção (marcada por
 padrão, desmarcável a qualquer momento no `/memoria`) permite que a Cyrene também lembre da sua
 **memória manual daquele servidor** quando outro membro do mesmo servidor citar você em uma conversa
-com ela. Memórias de DM e memórias aprendidas automaticamente nunca são compartilhadas com terceiros.
+com ela. Essa opção não compartilha memórias de DM nem memórias aprendidas com quem citou você.
+O provedor de IA pode processar essas memórias ao responder a você, conforme a seção 4.
 Memórias manuais antigas, sem origem de
 servidor identificável, ficam preservadas no perfil, mas isoladas da recuperação: não são
 atribuídas automaticamente a nenhuma guild nem à DM. Você pode escrever uma nova memória no
@@ -208,13 +230,12 @@ para retirar uma memória do contexto, desmarque a entrada no seletor de `/memor
 Alterações invalidam propostas pendentes. `/apagar-meus-dados` remove as memórias, recibos e
 preferências de aprendizagem, conforme as exceções gerais da seção 5.
 Entradas expiram da recuperação após 30 dias sem atualização; o código prevê remoção na próxima
-poda diária, sujeita a falha ou indisponibilidade. O script de dump exclui o conteúdo das entradas e dos recibos; a preferência de aprendizado
-segue o perfil no dump. Isso descreve o script, não comprova quais backups existem em produção
-ou seus prazos de rotação; veja a seção 6.
+poda diária, sujeita a falha ou indisponibilidade. Os backups de rotina excluem as entradas e
+os recibos, mas podem incluir a preferência de aprendizado no perfil. Veja as cópias integrais na seção 6.
 
 Para impedir que uma mensagem antiga recrie fatos apagados, guardamos também recibos sem texto:
 seu ID, escopo, ID do evento Discord, identificadores internos de tentativa/autorização e data.
-O código prevê poda diária após 30 dias, exclusão dos dumps feitos pelo script e remoção com seu perfil.
+O código prevê poda diária após 30 dias, exclusão dos backups de rotina e remoção com seu perfil.
 Eventos anteriores ao início do processo, à criação do perfil ou com mais de 24 horas não geram
 novas memórias, mesmo após apagar recibos. Retomar um evento parcial não autoriza novos efeitos.
 Uma mensagem nova pode propor fatos novos. A aprendizagem pode ocorrer em conversa ou pergunta
@@ -232,14 +253,43 @@ Interpretação ambígua pode não ser gravada; filtros e IA não são garantias
   eles podem ser processados e guardados conforme a função; não os envie. Seu UID do jogo é um número público de perfil, não é login.
 - **Nada sobre você em DMs com outras pessoas.** Eu só enxergo minhas próprias DMs.
 
-Os registros técnicos do servidor não gravam perguntas, fontes ou respostas completas. Para diagnosticar
+Os registros de diagnóstico comuns do bot não são destinados a guardar perguntas, fontes ou respostas completas. Para diagnosticar
 consultas de equipes, podem registrar IDs de personagens e estados dos campos consultados; o verificador
 pode registrar até três problemas validados de até 240 caracteres por revisão, com identificadores conhecidos
 de conta e UID substituídos. Esses diagnósticos não incluem os identificadores conhecidos de dono ou UID.
 
+Outros registros operacionais podem incluir nomes e IDs de servidores e nomes de canais.
+O código em produção prevê um registro operacional de nível INFO ao processar uma exclusão
+confirmada. Ele pode incluir seu ID do Discord e a quantidade de linhas afetadas. Essa informação
+vem da análise do código. Não encontramos uma entrada desse tipo nos dois arquivos de log do bot
+examinados em 23 de dezembro de 2026. O comando não apaga os registros operacionais.
+Para solicitar a revisão desses registros, escreva para pompomnius@gmail.com.
+
+**Servidores configurados para testes.** O operador realiza as baterias em seu servidor privado.
+Em 23 de dezembro de 2026, a gravação de novos rastros estava desativada em produção.
+Essa configuração não impede o envio de relatórios pelo comando de testes.
+Com o registro de testes ativo, menções e respostas
+de pessoas nesses servidores também podem ser registradas, mesmo fora de uma bateria automática.
+Para verificar respostas e entregas, o operador pode guardar perguntas e respostas literais, IDs
+de servidor, canal, autor e mensagens, horários, modelos, argumentos e resultados das ferramentas.
+O comando de testes pode enviar por padrão relatórios, links de mensagens, resultados e rastros
+de falhas ao repositório privado do bot no GitHub. O acesso aos canais depende das permissões
+de cada servidor.
+
 ## 3. Por quanto tempo
 
-- **Conversas guardadas, caches, índice opt-in de histórico, ações pendentes e memórias aprendidas:** o código agenda uma poda diária dos
+- **Rastros de teste.** Por padrão, na primeira gravação do dia, o bot tenta remover arquivos
+  diários com data anterior a 14 dias atrás. Sem novas gravações ou em caso de falha, podem
+  permanecer por mais tempo. Os relatórios e o histórico do repositório de resultados não têm
+  prazo automático de exclusão confirmado.
+- **Boletins do jogo.** São mantidos sem prazo fixo. O bot atualiza ou remove a publicação ao
+  receber o evento de edição ou exclusão do Discord.
+
+- **Imagens de guias.** O bot pode manter a arte enviada no banco e copiar a arte e as guias
+  renderizadas para arquivos no servidor. A rotina diária tenta remover do banco e do disco a arte
+  sem referência em guias atualizadas nos últimos 30 dias. Não confirmamos prazo automático para
+  apagar as imagens renderizadas ou os registros operacionais.
+- **Conversas guardadas, caches de respostas, índice opt-in de histórico, ações pendentes e memórias aprendidas:** o código agenda uma poda diária dos
   registros com mais de 30 dias. Trocas, histórico indexado e ações pendentes usam a data de criação; memórias aprendidas, a última
   atualização; sessões encerradas, a data de encerramento (ou de início, se ela faltar). A linha
   de uma sessão ativa não entra nessa poda. Registros que passam do limite entre execuções
@@ -270,7 +320,7 @@ de conta e UID substituídos. Esses diagnósticos não incluem os identificadore
   lá, incluem dados pessoais e não são apagadas por esse comando. Pedidos sobre esses registros
   devem ser encaminhados pelo Contato.
 - **Guias e tier lists publicadas:** o conteúdo fica no ar pra comunidade, mas perde o vínculo com
-  você quando você apaga seus dados. Rascunhos não publicados somem junto com o resto.
+  você quando você apaga seus dados. Os registros de rascunhos não publicados são excluídos. As imagens têm prazos próprios, descritos acima.
 - **Sessões e tokens do dashboard:** somente em memória; 30 minutos de inatividade, máximo de
   oito horas após o login, logout ou reinício do backend encerram a sessão.
 - **Consulta de vitrine por UID no site (`GET /api/hsr/uid/{uid}`):** somente em memória, sem
@@ -293,6 +343,9 @@ de conta e UID substituídos. Esses diagnósticos não incluem os identificadore
 O que sai da minha infraestrutura, e só o necessário:
 
 - **Discord** — porque é onde o bot vive.
+- **GitHub** hospeda os relatórios privados de testes do bot. Eles podem incluir perguntas,
+  respostas, links de mensagens e identificadores para investigar falhas. Remover uma cópia
+  local mantém o repositório e seu histórico intactos.
 - **Enka.Network e Mihomo** (serviços públicos de vitrine de HSR) — recebem **o UID do jogo** quando
   você roda `/build` ou `/perfil` (e outros comandos de avaliação de vitrine) ou quando consulta uma
   vitrine pelo simulador do site (`GET /api/hsr/uid/{uid}`). Nada do seu Discord vai junto.
@@ -347,10 +400,13 @@ essas respostas é diferente de o provedor usar o conteúdo para treinar ou melh
 O código suporta processamento local (Ollama e llama.cpp) e provedores externos opcionais
 (assinatura ChatGPT via Sign in with ChatGPT, API da OpenAI por chave, API Gemini do Google via
 Google AI Studio por chave e API Claude da Anthropic),
-conforme a configuração da instância. A API da OpenAI por chave e a API Gemini do Google são
-separadas da assinatura ChatGPT, enviam `store: false` (o que não garante ausência de retenção ou
-logs no provedor) e não habilitam aprendizagem automática de memórias. Não há roteador externo
-separado via Vercel AI Gateway.
+conforme a configuração da instância. As integrações de geração de respostas por chave da OpenAI e do Google
+são separadas da assinatura ChatGPT. Os pedidos de geração pelas APIs Responses e Gemini Interactions
+usam `store: false` e essas integrações não habilitam aprendizagem automática de memórias.
+Os pedidos ao Gemini Decisions
+para participação espontânea e reações são separados dos pedidos de geração de respostas e
+não enviam a opção `store: false`. Não garantimos ausência de retenção ou registros no provedor.
+Não há roteador externo separado via Vercel AI Gateway.
 
 Se um provedor externo de geração for habilitado pelo responsável, ele
 poderá receber a pergunta, o histórico e o contexto necessário à resposta, inclusive os recortes
@@ -401,8 +457,7 @@ Chat sem confirmar sua aplicabilidade.
 ([Retenção no ChatGPT](https://help.openai.com/en/articles/8983778-chat-and-file-retention-in-chatgpt),
 [Dados na API](https://developers.openai.com/api/docs/guides/your-data))
 
-**Pendência para publicação:** revisar as condições efetivamente aplicáveis ao acesso OAuth do bot
-e os controles adicionais, inclusive **Include environments**, quando aplicável. Informar uma
+Ainda não confirmamos todas as condições aplicáveis ao acesso OAuth do bot nem os controles adicionais, inclusive **Include environments**, quando aplicável. Informar uma
 possibilidade de treinamento não concede permissão para usar
 conteúdo do Discord nem declara conformidade com as políticas do Discord ou do provedor.
 
@@ -425,9 +480,9 @@ registros e participações suas em automações do servidor (avisos agendados, 
 inscrições de eventos, cargos e ações temporárias),
 notas e histórico de builds, o endgame, o resumo e os Universos lidos da HoYoLAB pro seu UID
 (inclusive o de quem divide o mesmo UID com você) e seus rascunhos. Guias e tier lists publicadas são anonimizadas;
-advertências de moderação permanecem. Caches sem vínculo direto com o perfil
-não são apagados por esse comando; o conteúdo dos caches segue a poda da seção 3. O comando não
-apaga mensagens do Discord nem cópias mantidas por terceiros ou backups já existentes. Também
+advertências de moderação permanecem. O comando não limpa os caches de imagens das guias nem outros caches sem vínculo direto com o perfil. Veja os prazos na seção 3. O comando não
+apaga mensagens do Discord, boletins, registros operacionais, rastros ou relatórios de teste, cópias mantidas por
+terceiros ou backups já existentes. Para pedir a revisão desses registros, use o [Contato](#contato). Também
 não zera o consumo do servidor, nem remove seus recibos técnicos ou a auditoria de ações
 administrativas; esses registros seguem os prazos da seção 3. Para pedidos sobre eles, use o Contato.
 
@@ -442,21 +497,36 @@ ou oposição ao uso de seus dados, use o Contato.
 
 ## 6. Segurança e onde os dados ficam
 
-Os dados ficam num banco de dados num servidor privado na Alemanha, sem acesso público: só o
-responsável acessa, por conexão administrativa autenticada. **O volume onde o banco e as cópias de
-segurança ficam é cifrado em repouso** (conforme confirmação do responsável; não há auditoria
-independente). Cópias de segurança são feitas diariamente no servidor e rodadas fora depois de
-14 dias; o responsável também pode manter cópias locais de redundância em seu computador pessoal
-(até 7 cópias mais recentes), com as mesmas exclusões de conteúdo abaixo.
+O banco de dados fica em um servidor privado na Alemanha, com acesso administrativo autenticado.
+Em 23 de dezembro de 2026, verificamos que o PostgreSQL, a área de troca do servidor, os novos
+backups automáticos e o log atual do bot usam um volume cifrado com LUKS2. O bot está configurado
+para gravar novos diagnósticos de testes e caches de guias nesse mesmo volume. Antes da migração,
+parte dos backups, logs, arquivos de teste e caches ficava fora desse volume. Não conseguimos confirmar a criptografia em repouso de todos
+os arquivos antigos, registros do sistema ou cópias mantidas por terceiros.
 
-O `bot.sh` (e o helper `cyrene-backup`) exclui dos dumps o conteúdo de sessões, trocas, cache,
-respostas paginadas, memórias aprendidas, recibos de aprendizagem, memórias manuais por escopo,
-índice opt-in de histórico do servidor, ações pendentes de confirmação e registros efêmeros de
-automações (avisos agendados, sorteios e participantes, inscrições de eventos e participantes,
-cargos temporários e ações temporárias). A memória manual antiga
-preservada no perfil continua sujeita ao backup do perfil. Políticas, contadores, recibos de
-franquia e auditorias permanecem nos dumps para preservar limites e rastreabilidade; sessões e
-tokens OAuth não são persistidos.
+**Backups de rotina** ajudam a recuperar o serviço. Eles excluem o conteúdo de sessões e trocas
+de conversa, cache de respostas e respostas paginadas, memórias aprendidas e seus recibos,
+memórias manuais por escopo, índices de lore e de histórico opcional do servidor, confirmações
+pendentes, avisos agendados, sorteios e participações, inscrições e participantes de eventos,
+cargos temporários e ações temporárias. Podem incluir IDs do Discord, perfis e memórias antigas
+do perfil, notas, guias, tier lists, advertências, boletins, configurações, contadores, recibos
+de franquia, auditorias e painéis de cargos.
+
+A rotação tenta manter até 14 arquivos de rotina no servidor e sete no Mac do operador.
+Esses números indicam quantidades de arquivos, sem prazo fixo de exclusão. O servidor confere
+as datas dos nomes dos arquivos com a ordem de modificação. Datas incoerentes podem interromper
+a rotação e deixar arquivos extras. Confirmamos o FileVault e a criptografia do volume onde
+ficavam as cópias examinadas no Mac. Uma transferência agendada pode falhar.
+
+**Arquivos de recuperação** ficam separados. Uma cópia integral do banco pode incluir os registros
+excluídos da rotina acima. Também preservamos backups antigos, logs, rastros de teste, relatórios
+e imagens em cache em armazenamento cifrado para recuperação em caso de falha na migração.
+O comando de exclusão do bot não altera esses arquivos nem os backups existentes. Eles podem
+conter dados já apagados por mais de 30 dias. Não há prazo automático confirmado para excluir
+os arquivos da migração. Para solicitar revisão ou exclusão, escreva para pompomnius@gmail.com.
+
+Os rastros e relatórios de teste ficam separados do banco. As sessões e os tokens OAuth do
+Discord usados no painel ficam em memória.
 
 Nenhum sistema é perfeito, e eu não posso prometer segurança absoluta. As funções de contexto
 podem processar dados de pessoas que não chamaram o bot, conforme a seção 1.
@@ -485,7 +555,7 @@ verdade o que é guardado, por quanto tempo ou com quais provedores é compartil
 
 # Privacy Policy — CyreneBot
 
-**Last updated: December 19, 2026.** *(Portuguese is the version written for the bot's users; this
+**Last updated: December 23, 2026.** *(Portuguese is the version written for the bot's users; this
 English translation says the same things.)*
 
 CyreneBot is a Discord bot about the game Honkai: Star Rail. This page explains what it stores about
@@ -511,9 +581,9 @@ The rules for using the bot are in the [Terms of Service](TERMOS.md).
 | Moderation warnings (`/avisar`) | When a server moderator warns you | That server's moderation history. It also records which moderator issued it |
 | Discord identity, servers, permissions, dashboard session and OAuth tokens | When you sign in to the dashboard with Discord | Confirm which servers you may administer; tokens stay only in backend memory |
 | Per-server Cyrene preferences, conversational server powers and change audits | When an administrator configures the bot through Discord or the dashboard, or confirms an AI server action | Apply configuration and record actor, server, action, time and outcome, without copying rules, messages or secrets into the audit |
-| Opt-in server history index (visible text, attachment summary, author, channel and timestamp — 30-day rolling window) | Only when a server administrator explicitly enables "Indexed history search" in the dashboard (`cyrene.expressopompom.com`) for allowed channels | Enable conversational history search respecting channel read permissions (`VIEW_CHANNEL` + `MESSAGE_HISTORY`). Synced on edits/deletes, pruned at 30 days, purged immediately when disabled or a channel is removed, deleted per author by `/apagar-meus-dados`, and excluded from backups |
-| Pending AI confirmation actions (type, summary, drafted reason, requester and guild IDs) | When an authorized member requests a mutating or moderation action via chat | Render the Confirm / Edit Reason / Cancel buttons, re-verify permissions on click and prevent accidental execution. Expires in 10 minutes, pruned at 30 days, deleted by `/apagar-meus-dados`, and excluded from backups |
-| Server automations (scheduled/recurring notices, giveaways and entrants, role panels, event signups and participants, temporary roles and temporary actions — guild/channel/message/user IDs, text/embed payload, role rules and schedules) | Only when a server administrator enables the corresponding power in the dashboard (`cyrene.expressopompom.com`) and an authorized member creates an automation or a user clicks to participate | Deliver scheduled notices, run giveaways, event signups, self-service role panels, and expire temporary roles/actions. Completed/resolved rows are pruned 30 days after completion (role panels stay while active on the server); purged when the bot leaves the server, removable per user via `/apagar-meus-dados`, and ephemeral automation tables are excluded from backups |
+| Opt-in server history index (visible text, attachment summary, author, channel and timestamp — 30-day rolling window) | Only when a server administrator explicitly enables "Indexed history search" in the dashboard (`cyrene.expressopompom.com`) for allowed channels | Enable conversational history search respecting channel read permissions (`VIEW_CHANNEL` + `MESSAGE_HISTORY`). Synced on edits/deletes, pruned at 30 days, purged immediately when disabled or a channel is removed, deleted per author by `/apagar-meus-dados`, and excluded from routine backups (see section 6 for full copies) |
+| Pending AI confirmation actions (type, summary, reason, requester, server, channel and, when available, message IDs. Parameters can include role IDs and the IDs of affected members) | When someone authorized requests a change or moderation action in chat | Show the confirmation and recheck permissions. The confirmation window lasts 10 minutes. Records are scheduled for daily pruning after 30 days and excluded from routine backups (section 6). `/delete-my-data` removes actions you requested. If someone else requested the action, use [Contact](#contact) to request review |
+| Server automations (scheduled/recurring notices, giveaways and entrants, role panels, event signups and participants, temporary roles and temporary actions — guild/channel/message/user IDs, text/embed payload, role rules and schedules) | Only when a server administrator enables the corresponding power in the dashboard (`cyrene.expressopompom.com`) and an authorized member creates an automation or a user clicks to participate | Deliver scheduled notices, run giveaways, event signups, self-service role panels, and expire temporary roles/actions. Completed/resolved rows are pruned 30 days after completion (role panels stay while active on the server); purged when the bot leaves the server, removable per user via `/apagar-meus-dados`, and routine backups may include role panels. See section 6 for exclusions and full copies |
 | AI policy, aggregate usage and technical request receipts | When AI is requested or the operator changes a policy | Enforce allowances, prevent duplicate accounting and reconcile deliveries, without storing conversation content in these records |
 
 The public game catalog (characters, relics, banners, materials) is not a user profile.
@@ -538,7 +608,19 @@ include third-party speech and be sent to the model. Information about mentioned
 names, roles, join/account-creation dates, and their server manual memory (when enabled for sharing
 by that member), as well as information about visible channels and the server can also form context.
 Server `/rank` checks server membership and nicknames for IDs that already
-have build scores; this flow does not enumerate all members.
+have build scores. This lookup does not enumerate all members.
+
+To list role holders, compare two roles or count used and empty roles, Cyrene may request the full
+server member list from Discord, including people who have never interacted with the bot.
+Recent-join screening can also request this list when enabled by an administrator and requested
+by an authorized member. Cyrene checks member IDs and roles, plus join and account creation dates
+for screening. Results can include names, IDs and counts, go to the configured model and appear
+in the channel reply. This lookup does not create a permanent server directory. Replies and test
+records have separate retention rules (sections 2 and 3).
+
+In designated Expresso Pom-Pom announcement channels, Cyrene uses published game announcements
+to answer HSR questions. It stores text and embed text fields, channel, message and reference IDs,
+link, date, source and category. This collection has no author ID field, but text can identify people.
 
 If a server administrator explicitly enables **Recent channel conversation context** in the dashboard
 (`cyrene.expressopompom.com`), the bot keeps **strictly in RAM** (never written to the database or
@@ -562,7 +644,14 @@ channel are sent to the configured model. This lookup writes nothing to the data
 **The requester's reading permission is not individual consent from the authors.** Not mentioning
 the bot does not prevent these context reads.
 
-In channels explicitly opted in for **spontaneous participation / shadow-mode evaluation**, the bot maintains **strictly in RAM** (never written to the database or backups) an ephemeral buffer of the latest 25 messages (30-minute TTL), synced in real time on edits, deletions, channel removal, and server leave. After a brief quiet window, a recent excerpt of that channel is sent to the configured decision model (Google's Gemini Decisions API on a paid, no-training tier) solely to evaluate whether a Honkai: Star Rail question went unanswered or someone addressed Cyrene without an `@mention`. While in **shadow mode**, the bot posts nothing in the monitored channel and logs the evaluation verdict (calibrated scores, short preview, and message jump link) to a private operator testing channel for calibration.
+In channels explicitly opted in for **spontaneous participation / shadow-mode evaluation**, the bot maintains **strictly in RAM** (never written to the database or backups) an ephemeral buffer of the latest 25 messages (30-minute TTL), synced in real time on edits, deletions, channel removal, and server leave. After a brief quiet window, a recent excerpt of that channel is sent to the configured decision model (Google's Gemini Decisions API described in section 4) solely to evaluate whether a Honkai: Star Rail question went unanswered or someone addressed Cyrene without an `@mention`. While in **shadow mode**, the bot posts nothing in the monitored channel and logs the evaluation verdict (calibrated scores, short preview, and message jump link) to the operator’s configured testing channel for calibration.
+
+**Automatic reactions.** On December 23, 2026, Cyrene was configured to react with emoji.
+To decide whether to react, Cyrene may send the channel name, display names and recent excerpts
+to Google’s Gemini Decisions, including messages from people who did not mention the bot. If no
+channel list is set, this can happen in any channel allowed by the bot’s rules and Discord permissions.
+The bot may log the channel and the decision. In this feature’s test mode, it can send a preview,
+author name and message link to the configured reporting channel instead of reacting.
 
 If a server administrator explicitly enables **Indexed history search (30 days)** in the dashboard
 (`cyrene.expressopompom.com`), the bot maintains a rolling text index of messages in the chosen
@@ -661,8 +750,10 @@ in the URL itself, with zero server-side storage.
 Manual memory becomes linked to you and the server where it was written; DMs have a separate
 scope. `/memoria` edits only the current scope. Inside servers, a checkbox (enabled by default and
 toggleable anytime in `/memoria`) lets Cyrene also use your **manual memory for that server** when
-another member of the same server mentions you in conversation with her. DM memories and
-automatically learned memories are never shared with third parties. Old manual memories without an identifiable
+another member of the same server mentions you in conversation with her. This setting does not
+share DM or automatically learned memories with the member who mentioned you. The AI provider
+may process these memories when replying to you, as described in section 4.
+Old manual memories without an identifiable
 server origin are preserved in the profile but isolated from retrieval: they are not automatically
 assigned to any guild or DM. You may write new memory in the desired scope; deleting the profile
 also removes the old text.
@@ -685,15 +776,14 @@ learning. Inspection is private. Clearing affects the current scope; disabling s
 new automatic writes across all scopes, including pending proposals, without deleting existing entries.
 Existing memories remain in context and available for viewing, correction and deletion; uncheck an entry
 in `/memoria` to remove it from context. Changes
-invalidate pending proposals. `/apagar-meus-dados` removes all entries and learning preferences.
+invalidate pending proposals. `/delete-my-data` removes entries, receipts and learning preferences, subject to section 5.
 Entries stop being retrieved after 30 days without updates; the code schedules removal at the
-next daily pruning run, subject to failure or downtime. The dump script excludes entry and receipt content; the learning preference follows the profile
-in the dump. This describes the script, not which backups exist in production or their rotation
-periods; see section 6.
+next daily pruning run, subject to failure or downtime. Routine backups exclude entries
+and receipts but can include the learning preference in the profile. See section 6 for full copies.
 
 To prevent old messages from recreating deleted facts, we also retain receipts without message text:
 your ID, scope, Discord event ID, internal attempt/authorization identifiers and timestamp. Receipts
-are scheduled for daily pruning after 30 days, excluded from dumps made by the script and removed with your profile. Events predating
+are scheduled for daily pruning after 30 days, excluded from routine backups and removed with your profile. Events predating
 process startup or profile creation, or older than 24 hours, cannot create memories even after receipts
 are deleted. Resuming a partial event does not authorize new effects; a new message may propose new
 facts. Learning can occur in chat or game questions but uses only your original message, not images,
@@ -712,14 +802,41 @@ semantic guarantees.
   they may be processed and stored depending on the feature; do not send them. Your in-game UID is a public profile number, not a login.
 - **Anything about you in other people's DMs.** The bot only sees its own DMs.
 
-Server logs do not record full questions, sources, or answers. Team-query diagnostics may include
+Ordinary bot diagnostics are not designed to store full questions, sources or answers. Team-query diagnostics may include
 character IDs and queried-field states. The verifier may log up to three validated issues of up to
 240 characters per review, with known account identifiers and game UIDs replaced. These diagnostics
 do not include known owner identifiers or game UIDs.
 
+Other operational logs can include server names and IDs and channel names.
+The deployed code includes an INFO-level log statement for confirmed deletion requests.
+It can record your Discord user ID and the number of rows affected. This finding comes from
+reviewing the code. We found no matching entry in the two bot log files examined on
+December 23, 2026. The command does not erase operational logs.
+To request a review of these records, email pompomnius@gmail.com.
+
+**Servers configured for testing.** The operator runs automated tests in their private server.
+On December 23, 2026, new production traces were disabled. This setting does not prevent
+the test command from sending reports.
+When tracing is enabled, mentions and replies from people
+in these servers can also be recorded outside automated tests. To check answers and delivery,
+the operator may record exact questions and answers, server, channel, author and message IDs,
+timestamps, models, tool arguments and results. The test command can send reports, message links,
+results and failure traces to the bot’s private GitHub repository by default. Channel access depends
+on the permissions set by each server.
+
 ## 3. How long it is kept
 
-- **Stored conversations, caches, opt-in history index, pending actions and learned memories:** the code schedules daily pruning of
+- **Test traces.** By default, on the first write of the day, the bot attempts to remove daily
+  files dated more than 14 days earlier. Without new writes or if cleanup fails, files may
+  remain longer. Reports and results repository history have no confirmed automatic expiry.
+- **Game announcements.** There is no fixed expiry. The bot updates or removes a publication
+  when it receives the corresponding Discord edit or deletion event.
+
+- **Guide images.** The bot can store uploaded artwork in the database and cache both artwork
+  and rendered guides in files on the server. Daily cleanup attempts to remove artwork from the
+  database and disk if no guide updated within the last 30 days references it. We have no confirmed
+  automatic expiry for rendered images or operational logs.
+- **Stored conversations, answer caches, opt-in history index, pending actions and learned memories:** the code schedules daily pruning of
   records older than 30 days. Exchanges, indexed history and pending actions use creation time; learned memories, their last update;
   closed sessions, their closing time (or start time if absent). An active session row is excluded
   from this pruning. Records crossing the limit between runs await the next run; failure or downtime
@@ -747,7 +864,7 @@ do not include known owner identifiers or game UIDs.
   and include personal data. This command does not delete them; use Contact for requests about
   these records.
 - **Published guides and tier lists:** the content stays up for the community, but loses its link to
-  you when you erase your data. Unpublished drafts are deleted along with everything else.
+  you when you erase your data. Unpublished draft records are deleted. Image retention is described above.
 - **Dashboard sessions and tokens:** only in memory; 30 minutes of inactivity, at most eight hours
   after login, logout or backend restart end the session.
 - **Website UID showcase lookups (`GET /api/hsr/uid/{uid}`):** only in memory, with zero database,
@@ -769,6 +886,9 @@ do not include known owner identifiers or game UIDs.
 What leaves the bot's infrastructure, and only as needed:
 
 - **Discord** — because that is where the bot lives.
+- **GitHub** hosts the bot’s private test reports. These can include questions, answers,
+  message links and identifiers for debugging. Removing a local copy leaves the repository
+  and its history intact.
 - **Enka.Network and Mihomo** (public HSR showcase services) — they receive **the in-game UID** when
   you run `/build` or `/perfil` (and other showcase evaluation commands), or when you look up a
   showcase through the website simulator (`GET /api/hsr/uid/{uid}`). Nothing about your Discord
@@ -826,9 +946,12 @@ differs from a provider using the content to train or improve its models.
 The code supports local processing (Ollama and llama.cpp) and optional external providers
 (ChatGPT subscription via Sign in with ChatGPT, the OpenAI API via API key, Google's Gemini API
 via Google AI Studio API key, and Anthropic's Claude API),
-depending on the instance configuration. The OpenAI API key and Google Gemini API integrations are
-separate from the ChatGPT subscription, send `store: false` (which does not guarantee absence of
-provider retention or logs), and do not enable automatic memory learning. There is no separate
+depending on the instance configuration. The OpenAI and Google API key integrations for answer generation
+are separate from the ChatGPT subscription. Generation requests through the Responses and Gemini
+Interactions APIs send `store: false`. These integrations do not enable automatic memory learning.
+Gemini Decisions requests for spontaneous
+participation and reactions are separate from answer generation and do not send the `store: false`
+option. We cannot guarantee zero retention or logging by the provider. There is no separate
 external router through Vercel AI Gateway.
 
 If an external generation provider is enabled by the operator, it may
@@ -881,8 +1004,7 @@ OAuth access without confirming their applicability.
 ([ChatGPT retention](https://help.openai.com/en/articles/8983778-chat-and-file-retention-in-chatgpt),
 [API data controls](https://developers.openai.com/api/docs/guides/your-data))
 
-**Pending before publication:** review the terms actually applicable to the bot's OAuth access and
-additional controls, including **Include environments**, where applicable. Disclosing possible
+We have yet to confirm all terms applicable to the bot’s OAuth access and additional controls, including **Include environments**, where applicable. Disclosing possible
 training does not grant permission to use Discord content
 or declare compliance with Discord or provider policies.
 
@@ -895,7 +1017,7 @@ about how your data is used. In practice, without asking anyone:
 |---|---|
 | See or change what the bot remembers about you | `/memoria` |
 | Change or remove your in-game UID | `/uid` |
-| Delete profile-linked data, subject to the exceptions below | `/apagar-meus-dados` and confirmation in the form |
+| Delete profile-linked data, subject to the exceptions below | `/delete-my-data` (Portuguese `/apagar-meus-dados`) and confirmation in the form |
 
 `/apagar-meus-dados` opens a form with a preview and a confirmation checkbox. Leaving it unchecked
 deletes nothing. Confirming performs irreversible deletion of your profile, stored name, UID, manual
@@ -905,9 +1027,9 @@ automation records and participations (scheduled notices, giveaways, role panels
 temporary roles and temporary actions), build scores
 and history, the endgame, summary and Universes read from HoYoLAB for your UID (including that of
 anyone sharing the same UID) and your drafts. Published guides and tier lists are anonymized; moderation
-warnings remain. Caches without a direct profile link are not deleted by this command;
-cache content follows section 3 pruning. The command does not delete Discord messages, third-party
-copies or existing backups. It also does not reset server usage or remove its technical receipts
+warnings remain. The command does not clear guide image caches or other caches without a direct profile link. See section 3 for retention. The command does not delete Discord messages, third-party
+copies, existing backups, game announcements, operational logs, test traces or reports. Use [Contact](#contact)
+to request a review of those records. It also does not reset server usage or remove its technical receipts
 or administrative action audits; those follow section 3 retention. Use Contact for requests about
 these records.
 
@@ -922,19 +1044,36 @@ to processing your data.
 
 ## 6. Security and where the data lives
 
-Data is stored in a database on a private server in Germany, not publicly reachable: only the
-operator accesses it, over an authenticated administrative connection. **The volume holding the
-database and its backups is encrypted at rest** (per operator confirmation; not an independent
-audit). Backups run daily on the server and are rotated out after 14 days; the operator may also
-keep local redundancy copies on their personal computer (up to 7 most recent copies), subject to
-the same content exclusions below.
+The database runs on a private server in Germany with authenticated administrative access.
+On December 23, 2026, we verified that PostgreSQL, server swap, new automated backups,
+and the current bot log use a LUKS2-encrypted volume. The bot is configured to write new test
+diagnostics and guide caches to that same volume. Before the migration, some backups, logs,
+test files and caches were stored outside that volume. We cannot confirm encryption at rest for every historical file, system log or
+copy held by a third party.
 
-`bot.sh` (and the `cyrene-backup` helper) excludes the content of sessions, exchanges, cache,
-paged answers, learned memories, learning receipts, scoped manual memories, opt-in server history
-index, pending confirmation actions and ephemeral automation tables (scheduled notices, giveaways
-and entrants, event signups and participants, temporary roles and temporary actions) from dumps. Old manual memory preserved in the
-profile remains subject to profile backups. Policies, counters, allowance receipts and audits
-remain in dumps to preserve limits and traceability; OAuth sessions and tokens are not persisted.
+**Routine backups** support service recovery. They exclude the contents of conversation
+sessions and exchanges, answer caches and paged answers, learned memories and their receipts,
+scoped manual memories, the lore and optional server history indexes, pending confirmations,
+scheduled notices, giveaways and entries, event signups and participants, temporary roles and
+temporary actions. They may include Discord IDs, profiles and older profile memories, scores,
+guides, tier lists, warnings, game announcements, settings, counters, allowance receipts,
+audit records and role panels.
+
+Rotation targets up to 14 routine files on the server and seven on the operator’s Mac.
+These are file counts, not deletion deadlines. The server checks the dates in filenames
+against modification order. Inconsistent dates can stop rotation and leave extra files.
+We verified FileVault and encryption of the volume holding the Mac copies we checked.
+A scheduled transfer can fail.
+
+**Recovery archives** are separate. A full database snapshot can include the records
+excluded above. We also preserved older backups, logs, test traces, reports and cached
+images in encrypted storage for migration recovery. The bot’s deletion command does not
+rewrite these archives or existing backups. They may retain previously deleted data for
+more than 30 days. There is no confirmed automatic expiry for the migration archives.
+Email pompomnius@gmail.com to request review or deletion.
+
+Test traces and reports are stored separately from the database. The dashboard keeps
+Discord OAuth sessions and tokens in memory.
 
 No system is perfect and absolute security cannot be promised. Context features may process data
 about people who did not invoke the bot, as described in section 1.
