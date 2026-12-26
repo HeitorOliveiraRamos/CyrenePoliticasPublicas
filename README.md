@@ -26,6 +26,7 @@ As regras de uso do bot estão nos [Termos de Serviço](TERMOS.md).
 | Nota das suas builds, apelido no jogo, e a build de cada personagem da vitrine como estava quando foi vista: nível, eidolon, cone de luz, relíquias, atributos e a roupa que ela veste | Quando você, ou alguém apontando pra você, roda o `/build` ou o `/perfil`, e quando o dono do bot relê de uma vez as vitrines dos UIDs vinculados | Montar o card (com a arte da roupa vestida) e o ranking do `/rank`; recalcular sua nota quando os pesos da avaliação mudam; avaliar no `/build` uma personagem que já saiu da vitrine (a build salva continua visível pra quem rodar `/build` sobre você, com a data em que foi vista); e dizer à IA quais personagens a conta tem, com eidolon e cone, ao sugerir times |
 | Guias (`/guia`) e tier lists (`/tierlist`) que você escreve, com as imagens que você mesma envia | Enquanto você usa esses comandos | São o conteúdo que você está criando; ficam ligados a você pra você poder editar e continuar de onde parou |
 | Advertências de moderação (`/avisar`) | Quando um moderador do servidor te adverte | Histórico de moderação daquele servidor. Guarda também quem aplicou a advertência |
+| Restrições de acesso à IA (`/acesso-ia`) e alertas de convivência da Cyrene | Quando um administrador ou cargo autorizado pausa/bloqueia seu acesso à IA no servidor, ou quando a Cyrene registra um aviso/alerta no canal configurado do servidor (IDs do servidor/usuário/canal/mensagem, categoria e resumo curto) | Impedir o uso da IA no servidor enquanto a restrição estiver ativa e avisar a equipe em texto com o link da mensagem original. Alertas são podados em 30 dias, removidos por `/apagar-meus-dados` e ficam fora dos backups de rotina; restrições ativas seguem a mesma regra das advertências |
 | Identidade Discord, servidores, permissões, sessão e tokens OAuth do dashboard | Quando você entra no painel com Discord | Confirmar quais servidores você pode administrar; tokens ficam somente na memória do backend |
 | Preferências da Cyrene por servidor, poderes conversacionais e auditoria de alterações | Quando um administrador configura o bot pelo Discord ou painel, ou confirma uma ação da IA no servidor | Aplicar a configuração e registrar autor, servidor, ação, data e resultado, sem copiar regras, mensagens ou segredos para a auditoria |
 | Índice opt-in de histórico do servidor (texto visível, anexos resumidos, autor, canal e data — janela móvel de 30 dias) | Somente quando um administrador ativa explicitamente "Busca indexada no histórico" no painel (`cyrene.expressopompom.com`) para canais autorizados | Permitir buscas de histórico por conversa respeitando permissões de leitura (`VIEW_CHANNEL` + `MESSAGE_HISTORY`). Sincronizado em edições/exclusões, podado em 30 dias, apagado na hora ao desligar/excluir canal, apagado por autor em `/apagar-meus-dados` e fora dos backups de rotina (veja a seção 6 sobre cópias integrais) |
@@ -316,9 +317,7 @@ de cada servidor.
   depois de 30 dias sem leitura nova, quando a HoYoLAB responde que o histórico está fechado, ou na
   hora pelo `/apagar-meus-dados`. A lista de UIDs que a conta da Cyrene consultou em cada dia, sem
   ligação com quem pediu, fica no máximo 2 dias.
-- **Advertências de moderação:** não expiram. Elas são o registro do servidor sobre o que aconteceu
-  lá, incluem dados pessoais e não são apagadas por esse comando. Pedidos sobre esses registros
-  devem ser encaminhados pelo Contato.
+- **Advertências de moderação e restrições de acesso à IA (`/acesso-ia`):** advertências não expiram e restrições ativas de acesso à IA permanecem até o término da pausa ou a liberação pela equipe (ou a saída do bot do servidor). São registros de moderação do servidor, incluem dados pessoais e não são apagados por `/apagar-meus-dados`. Pedidos sobre esses registros devem ser encaminhados pelo Contato. Já os **alertas de convivência da Cyrene** (`acesso_ia_alerta`) entram na poda diária de 30 dias, ficam fora dos backups de rotina e são removidos em `/apagar-meus-dados`.
 - **Guias e tier lists publicadas:** o conteúdo fica no ar pra comunidade, mas perde o vínculo com
   você quando você apaga seus dados. Os registros de rascunhos não publicados são excluídos. As imagens têm prazos próprios, descritos acima.
 - **Sessões e tokens do dashboard:** somente em memória; 30 minutos de inatividade, máximo de
@@ -477,10 +476,10 @@ caixa, nada é apagado. Confirmando, a exclusão não tem desfazer: remove perfi
 memória manual e aprendida, preferências e recibos de aprendizagem, sessões e trocas vinculadas,
 mensagens suas no índice opt-in de histórico do servidor, ações pendentes que você solicitou,
 registros e participações suas em automações do servidor (avisos agendados, sorteios, painéis de cargos,
-inscrições de eventos, cargos e ações temporárias),
+inscrições de eventos, cargos e ações temporárias), alertas de convivência da Cyrene,
 notas e histórico de builds, o endgame, o resumo e os Universos lidos da HoYoLAB pro seu UID
 (inclusive o de quem divide o mesmo UID com você) e seus rascunhos. Guias e tier lists publicadas são anonimizadas;
-advertências de moderação permanecem. O comando não limpa os caches de imagens das guias nem outros caches sem vínculo direto com o perfil. Veja os prazos na seção 3. O comando não
+advertências de moderação e restrições ativas de acesso à IA permanecem. O comando não limpa os caches de imagens das guias nem outros caches sem vínculo direto com o perfil. Veja os prazos na seção 3. O comando não
 apaga mensagens do Discord, boletins, registros operacionais, rastros ou relatórios de teste, cópias mantidas por
 terceiros ou backups já existentes. Para pedir a revisão desses registros, use o [Contato](#contato). Também
 não zera o consumo do servidor, nem remove seus recibos técnicos ou a auditoria de ações
@@ -579,6 +578,7 @@ The rules for using the bot are in the [Terms of Service](TERMOS.md).
 | Your build scores, in-game nickname, and each showcased character's build as it was when last seen: level, eidolon, light cone, relics, stats and the outfit they wear | When you, or someone pointing at you, runs `/build` or `/perfil`, and when the bot owner re-reads the showcases of all linked UIDs at once | Drawing the card (with the art of the outfit worn) and the `/rank` leaderboard; recalculating your score when the rating weights change; rating on `/build` a character that has left the showcase (the saved build stays visible to anyone who runs `/build` on you, with the date it was seen); and telling the AI which characters the account has, with eidolon and light cone, when it suggests teams |
 | Guides (`/guia`) and tier lists (`/tierlist`) you write, including art you upload yourself | While you use those commands | It is the content you are creating; it stays linked to you so you can edit it and resume it |
 | Moderation warnings (`/avisar`) | When a server moderator warns you | That server's moderation history. It also records which moderator issued it |
+| AI access restrictions (`/ai-access`) and Cyrene coexistence alerts | When a server administrator or dashboard-authorized role pauses/blocks your AI access in that server, or when Cyrene logs a warning/alert to the configured server channel (server/user/channel/message IDs, category and short summary) | Enforce active AI access restrictions in that server and notify staff in plain text with a link to the original message. Alert records are pruned after 30 days, deleted by `/delete-my-data` and excluded from routine backups; active restrictions follow the same rule as moderation warnings |
 | Discord identity, servers, permissions, dashboard session and OAuth tokens | When you sign in to the dashboard with Discord | Confirm which servers you may administer; tokens stay only in backend memory |
 | Per-server Cyrene preferences, conversational server powers and change audits | When an administrator configures the bot through Discord or the dashboard, or confirms an AI server action | Apply configuration and record actor, server, action, time and outcome, without copying rules, messages or secrets into the audit |
 | Opt-in server history index (visible text, attachment summary, author, channel and timestamp — 30-day rolling window) | Only when a server administrator explicitly enables "Indexed history search" in the dashboard (`cyrene.expressopompom.com`) for allowed channels | Enable conversational history search respecting channel read permissions (`VIEW_CHANNEL` + `MESSAGE_HISTORY`). Synced on edits/deletes, pruned at 30 days, purged immediately when disabled or a channel is removed, deleted per author by `/apagar-meus-dados`, and excluded from routine backups (see section 6 for full copies) |
@@ -860,9 +860,7 @@ on the permissions set by each server.
   the same UID), after 30 days without a new reading, when HoYoLAB answers that the chronicle is
   private, or immediately by `/apagar-meus-dados`. The list of UIDs Cyrene's account looked up each
   day, with no link to who asked, is kept for at most 2 days.
-- **Moderation warnings:** they do not expire. They are the server's record of what happened there
-  and include personal data. This command does not delete them; use Contact for requests about
-  these records.
+- **Moderation warnings and AI access restrictions (`/ai-access`):** warnings do not expire and active AI access restrictions remain until a timeout expires, staff restores access, or the bot leaves the server. They are server moderation records, include personal data, and are not deleted by `/delete-my-data`; use Contact for requests about these records. Cyrene's **coexistence alert records** (`acesso_ia_alerta`) are pruned daily after 30 days, excluded from routine backups, and deleted by `/delete-my-data`.
 - **Published guides and tier lists:** the content stays up for the community, but loses its link to
   you when you erase your data. Unpublished draft records are deleted. Image retention is described above.
 - **Dashboard sessions and tokens:** only in memory; 30 minutes of inactivity, at most eight hours
@@ -1024,10 +1022,10 @@ deletes nothing. Confirming performs irreversible deletion of your profile, stor
 and learned memory, learning preferences and receipts, linked sessions and exchanges,
 your messages in any opt-in server history index, pending actions you requested, your server
 automation records and participations (scheduled notices, giveaways, role panels, event signups,
-temporary roles and temporary actions), build scores
+temporary roles and temporary actions), Cyrene coexistence alert records, build scores
 and history, the endgame, summary and Universes read from HoYoLAB for your UID (including that of
 anyone sharing the same UID) and your drafts. Published guides and tier lists are anonymized; moderation
-warnings remain. The command does not clear guide image caches or other caches without a direct profile link. See section 3 for retention. The command does not delete Discord messages, third-party
+warnings and active AI access restrictions remain. The command does not clear guide image caches or other caches without a direct profile link. See section 3 for retention. The command does not delete Discord messages, third-party
 copies, existing backups, game announcements, operational logs, test traces or reports. Use [Contact](#contact)
 to request a review of those records. It also does not reset server usage or remove its technical receipts
 or administrative action audits; those follow section 3 retention. Use Contact for requests about
