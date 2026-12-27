@@ -292,13 +292,11 @@ de cada servidor.
   de 30 dias. A recuperação das memórias aprendidas deixa de usar entradas sem atualização há
   mais de 30 dias. Desligar a busca indexada ou remover o bot do servidor apaga o índice imediatamente.
 - **Automações do servidor (avisos agendados, sorteios, inscrições de eventos, cargos temporários,
-  ações temporárias e painéis de cargos):** avisos enviados/cancelados/falhos, sorteios encerrados/cancelados,
-  inscrições encerradas/canceladas e cargos/ações temporárias já resolvidos entram na poda diária
-  após 30 dias do encerramento ou resolução (ou da criação, se não houver data de fim), levando junto
-  as linhas de participantes por cascata. Itens ainda ativos (agendados, abertos ou em andamento) e
+  ações temporárias, painéis de cargos e scripts personalizados):** avisos enviados/cancelados/falhos, sorteios encerrados/cancelados,
+  inscrições encerradas/canceladas, cargos/ações temporárias já resolvidos, execuções concluídas/canceladas/falhas de scripts (`script_execucao`) e logs de execução (`script_log`) entram na poda diária
+  após 30 dias do encerramento, resolução ou criação, e ficam fora dos backups de rotina. Definições de scripts (`script_servidor`), variáveis persistentes (`script_estado`, respeitando eventual expiração), itens ainda ativos e
   painéis de cargos permanecem até serem concluídos ou removidos; retirar a Cyrene do servidor apaga
-  todos os registros de automação daquele servidor, e `/apagar-meus-dados` remove os registros e
-  participações vinculados ao seu ID do Discord.
+  todos os registros de automação e scripts daquele servidor. No `/apagar-meus-dados`, scripts pessoais (`escopo = 'pessoal'`) são apagados, enquanto scripts de servidor (`escopo = 'servidor'`) têm o ID do criador anonimizado e são pausados automaticamente (caso nenhum administrador tenha assumido a autoria). Etapas opcionais de IA em scripts (`ai_decide` e `ai_transform`) podem enviar mensagens coletadas ao provedor de IA configurado, conforme a seção 4.
 - **Perfil, UID, memória manual, notas e histórico de builds e preferências de aprendizagem:** ficam
   fora da poda diária de 30 dias. O comando de exclusão remove os dados vinculados ao seu perfil,
   conforme a seção 5.
@@ -831,12 +829,11 @@ on the permissions set by each server.
   from this pruning. Records crossing the limit between runs await the next run; failure or downtime
   can delay deletion. This is not an exact 30-day maximum. Learned-memory retrieval stops using
   entries that have not been updated for more than 30 days. Disabling indexed search or removing the bot purges the index immediately.
-- **Server automations (scheduled notices, giveaways, event signups, temporary roles, temporary actions
-  and role panels):** sent/cancelled/failed notices, ended/cancelled giveaways and signups, and
-  resolved temporary roles or actions are pruned daily 30 days after completion or resolution (or
-  creation if no completion timestamp exists), cascading participant rows. Active items and role
-  panels stay until completed or removed; removing Cyrene from a server purges all automation rows
-  for that server, and `/apagar-meus-dados` deletes records and participations linked to your Discord ID.
+- **Server automations (scheduled notices, giveaways, event signups, temporary roles, temporary actions,
+  role panels and custom server scripts):** sent/cancelled/failed notices, ended/cancelled giveaways and signups,
+  resolved temporary roles or actions, finished/cancelled/failed script runs (`script_execucao`), and script execution logs (`script_log`) are pruned daily 30 days after completion, resolution, or creation, and are excluded from routine backups. Script definitions (`script_servidor`), persistent script state (`script_estado`, honoring any expiry), active items, and role
+  panels stay until completed or removed; removing Cyrene from a server purges all automation and script rows
+  for that server. Under `/apagar-meus-dados`, personal scripts (`escopo = 'pessoal'`) are deleted, while server-scoped scripts (`escopo = 'servidor'`) have the creator ID anonymized and are automatically paused unless an administrator adopted ownership. Optional AI steps in scripts (`ai_decide` and `ai_transform`) may send fetched messages to the configured AI provider, as described in section 4.
 - **Profile, UID, manual memory, build scores and history, and learning preferences:** excluded
   from daily 30-day pruning. The deletion command removes profile-linked data as described in
   section 5.
