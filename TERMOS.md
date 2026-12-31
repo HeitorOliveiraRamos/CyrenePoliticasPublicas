@@ -160,12 +160,15 @@ ou simplesmente errado. Confira no jogo antes de gastar recurso.
 ## 6. Moderação em servidores
 
 `/avisar`, os comandos de moderação e os **poderes conversacionais opcionais do servidor** (emotes,
-busca indexada de 30 dias, cargos cosméticos, canais/eventos e moderação por conversa, todos
-desligados por padrão até ativação no painel `cyrene.expressopompom.com`) são ferramenta **do
-servidor**, operada pela equipe de lá. Ações mutáveis ou de moderação pedidas por conversa exigem
-permissão tanto do bot quanto do solicitante no Discord e confirmação explícita nos botões do
-Discord (com revisão do motivo redigido pela IA). Quem adverte, quem confirma, quem configura e quem
-decide o que fazer com isso é aquela equipe — eu só executo o que foi confirmado e guardo o registro.
+busca indexada de 30 dias, cargos cosméticos e, quando **Permissões avançadas** está ativado
+explicitamente no painel, permissões de cargos do servidor e sobrescritas de permissão por canal
+para cargos ou membros, canais/eventos e moderação por conversa — todos desligados por padrão até
+ativação no painel `cyrene.expressopompom.com`) são ferramenta **do servidor**, operada pela equipe
+de lá. Ações mutáveis ou de moderação pedidas por conversa exigem permissão tanto do bot quanto do
+solicitante no Discord (limitadas à interseção das duas) e confirmação explícita nos botões do
+Discord, inclusive para ações agendadas pré-confirmadas (com revisão do motivo redigido pela IA).
+Quem adverte, quem confirma, quem configura e quem decide o que fazer com isso é aquela equipe — eu
+só executo o que foi confirmado e guardo o registro.
 
 Discordou de uma advertência? Resolva com a moderação do servidor: eu não arbitro conflito interno
 de comunidade. Se o registro em si for ilegal ou abusivo, aí sim fale comigo pelo
@@ -402,12 +405,15 @@ outdated, incomplete or simply wrong. Check in game before spending resources.
 ## 6. Moderation in servers
 
 `/avisar`, moderation commands and **optional conversational server powers** (emotes, 30-day
-indexed search, cosmetic roles, channels/events and conversational moderation — all OFF by default
-until enabled in `cyrene.expressopompom.com`) are the **server's** tool, operated by that server's
-team. Mutating or moderation actions requested via chat require Discord permissions for both the bot
-and the requester plus explicit confirmation via Discord buttons (including review of any AI-drafted
-reason). Who issues a warning, who confirms, who configures and what is done about it is that team's
-call — the bot only executes what was confirmed and keeps the record.
+indexed search, cosmetic roles and — when **Advanced permissions** is explicitly enabled on the
+dashboard — server-role permissions and per-channel role or member permission overrides,
+channels/events and conversational moderation — all OFF by default until enabled in
+`cyrene.expressopompom.com`) are the **server's** tool, operated by that server's team. Mutating
+or moderation actions requested via chat require Discord permissions for both the bot and the
+requester (bounded by their intersection) plus explicit confirmation via Discord buttons, including
+pre-confirmed timed actions (and review of any AI-drafted reason). Who issues a warning, who
+confirms, who configures and what is done about it is that team's call — the bot only executes what
+was confirmed and keeps the record.
 
 Disagree with a warning? Take it up with that server's moderation: internal community disputes are
 not arbitrated here. If the record itself is illegal or abusive, then do get in touch through
