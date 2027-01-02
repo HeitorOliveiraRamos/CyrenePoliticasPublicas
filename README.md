@@ -1,6 +1,6 @@
 # Política de Privacidade — CyreneBot
 
-**Última atualização: 27 de dezembro de 2026.** *(English version below / versão em inglês no fim.)*
+**Última atualização: 2 de janeiro de 2027.** *(English version below / versão em inglês no fim.)*
 
 CyreneBot é um bot do Discord sobre o jogo Honkai: Star Rail. Esta página explica, sem rodeio, o
 que ele guarda sobre você, por quanto tempo, com quem isso é compartilhado, como pedir a exclusão
@@ -26,7 +26,7 @@ As regras de uso do bot estão nos [Termos de Serviço](TERMOS.md).
 | Nota das suas builds, apelido no jogo, e a build de cada personagem da vitrine como estava quando foi vista: nível, eidolon, cone de luz, relíquias, atributos e a roupa que ela veste | Quando você, ou alguém apontando pra você, roda o `/build` ou o `/perfil`, e quando o dono do bot relê de uma vez as vitrines dos UIDs vinculados | Montar o card (com a arte da roupa vestida) e o ranking do `/rank`; recalcular sua nota quando os pesos da avaliação mudam; avaliar no `/build` uma personagem que já saiu da vitrine (a build salva continua visível pra quem rodar `/build` sobre você, com a data em que foi vista); e dizer à IA quais personagens a conta tem, com eidolon e cone, ao sugerir times |
 | Guias (`/guia`) e tier lists (`/tierlist`) que você escreve, com as imagens que você mesma envia | Enquanto você usa esses comandos | São o conteúdo que você está criando; ficam ligados a você pra você poder editar e continuar de onde parou |
 | Advertências de moderação (`/avisar`) | Quando um moderador do servidor te adverte | Histórico de moderação daquele servidor. Guarda também quem aplicou a advertência |
-| Registros de moderação e ações da Cyrene (`registro_acao_servidor`) | Quando a Cyrene executa uma ação de moderação ou do servidor (comandos `/`, ações confirmadas no chat, scripts automáticos ou rotinas do sistema) ou recebe eventos externos de moderação do Discord (timeout, remoção de timeout, ban, unban e expulsão) | Auditoria do servidor, consultas feitas via IA (filtradas pelas permissões do solicitante) e contagens por janela em scripts automáticos. Guarda IDs do servidor, alvo, moderador, canal e cargo, tipo, origem, duração, quantidade, motivo, resumo curto e data — nunca conteúdo bruto de mensagens do chat. Opcionalmente, ações executadas pela Cyrene também são enviadas ao canal de logs configurado pelo servidor |
+| Registros de moderação e ações da Cyrene (`registro_acao_servidor`) | Quando a Cyrene executa uma ação de moderação ou do servidor (comandos `/`, ações confirmadas no chat, ações feitas no painel, scripts automáticos ou rotinas do sistema) ou recebe eventos externos de moderação do Discord (timeout, remoção de timeout, ban, unban e expulsão) | Auditoria do servidor, consultas feitas via IA (filtradas pelas permissões do solicitante) e contagens por janela em scripts automáticos. Guarda IDs do servidor, alvo, moderador, canal e cargo, tipo, origem, duração, quantidade, motivo, resumo curto e data — nunca conteúdo bruto de mensagens do chat. Administradores do servidor consultam esses registros na tela Moderação do painel. Opcionalmente, ações executadas pela Cyrene também são enviadas aos canais de registro que o servidor escolher, que podem ser diferentes para punições, rotina, scripts e problemas |
 | Restrições de acesso à IA (`/acesso-ia`) e alertas de convivência da Cyrene | Quando um administrador ou cargo autorizado pausa/bloqueia seu acesso à IA no servidor, ou quando a Cyrene registra um aviso/alerta no canal configurado do servidor (IDs do servidor/usuário/canal/mensagem, categoria e resumo curto) | Impedir o uso da IA no servidor enquanto a restrição estiver ativa e avisar a equipe em texto com o link da mensagem original. Alertas são podados em 30 dias, removidos por `/apagar-meus-dados` e ficam fora dos backups de rotina; restrições ativas seguem a mesma regra das advertências |
 | Identidade Discord, servidores, permissões, sessão e tokens OAuth do dashboard | Quando você entra no painel com Discord | Confirmar quais servidores você pode administrar; tokens ficam somente na memória do backend |
 | Preferências da Cyrene por servidor, poderes conversacionais e auditoria de alterações | Quando um administrador configura o bot pelo Discord ou painel, ou confirma uma ação da IA no servidor | Aplicar a configuração e registrar autor, servidor, ação, data e resultado, sem copiar regras, mensagens ou segredos para a auditoria |
@@ -127,7 +127,12 @@ revalidadas em cada alteração; leituras podem reutilizar uma verificação por
 Somente o proprietário ou quem tem a permissão real Administrador no Discord pode acessar a
 configuração da própria guild, com a Cyrene presente. A permissão Gerenciar Servidor isolada não
 basta. Administradores veem preferências, canais, consumo agregado e auditoria local, nunca
-memórias privadas ou histórico de conversas pelo painel. O papel global, concedido apenas à
+memórias privadas ou histórico de conversas pelo painel. Na tela **Moderação**, veem também, só
+do próprio servidor, o histórico de ações, as advertências ativas, silenciamentos, banimentos e
+restrições de acesso à IA, com nome, avatar e ID de quem recebeu e de quem aplicou. A busca de
+pessoas consulta os membros do servidor no Discord e não é gravada. Por essa tela o administrador
+pode remover uma advertência, tirar um silenciamento, desbanir e liberar o acesso à IA; cada uma
+dessas ações fica registrada com o autor. O papel global, concedido apenas à
 conta configurada pelo responsável, controla disponibilidade e franquias de IA e vê somente
 identidade mínima do servidor, consumo agregado e auditoria dessas políticas. Ele não abre
 configurações locais de terceiros. Participar do Expresso Pom-Pom não concede esse papel.
@@ -547,7 +552,7 @@ verdade o que é guardado, por quanto tempo ou com quais provedores é compartil
 
 # Privacy Policy — CyreneBot
 
-**Last updated: December 27, 2026.** *(Portuguese is the version written for the bot's users; this
+**Last updated: January 2, 2027.** *(Portuguese is the version written for the bot's users; this
 English translation says the same things.)*
 
 CyreneBot is a Discord bot about the game Honkai: Star Rail. This page explains what it stores about
@@ -571,7 +576,7 @@ The rules for using the bot are in the [Terms of Service](TERMOS.md).
 | Your build scores, in-game nickname, and each showcased character's build as it was when last seen: level, eidolon, light cone, relics, stats and the outfit they wear | When you, or someone pointing at you, runs `/build` or `/perfil`, and when the bot owner re-reads the showcases of all linked UIDs at once | Drawing the card (with the art of the outfit worn) and the `/rank` leaderboard; recalculating your score when the rating weights change; rating on `/build` a character that has left the showcase (the saved build stays visible to anyone who runs `/build` on you, with the date it was seen); and telling the AI which characters the account has, with eidolon and light cone, when it suggests teams |
 | Guides (`/guia`) and tier lists (`/tierlist`) you write, including art you upload yourself | While you use those commands | It is the content you are creating; it stays linked to you so you can edit it and resume it |
 | Moderation warnings (`/avisar`) | When a server moderator warns you | That server's moderation history. It also records which moderator issued it |
-| Moderation and Cyrene action logs (`registro_acao_servidor`) | When Cyrene performs a moderation or server action (slash commands, confirmed chat actions, automated scripts, or system expirations) or receives external Discord moderation events (timeout, timeout removal, ban, unban, and kick) | Server auditing, permission-gated AI history queries, and windowed counts in automated server scripts. Stores server, target, moderator, channel, and role IDs, action type, origin, duration, count, reason, short summary, and timestamp — never raw chat message content. Actions executed by Cyrene may also be posted to the server's configured action log channel |
+| Moderation and Cyrene action logs (`registro_acao_servidor`) | When Cyrene performs a moderation or server action (slash commands, confirmed chat actions, dashboard actions, automated scripts, or system expirations) or receives external Discord moderation events (timeout, timeout removal, ban, unban, and kick) | Server auditing, permission-gated AI history queries, and windowed counts in automated server scripts. Stores server, target, moderator, channel, and role IDs, action type, origin, duration, count, reason, short summary, and timestamp — never raw chat message content. Server administrators can read these records on the dashboard's Moderation screen. Actions executed by Cyrene may also be posted to the log channels the server chooses, which can differ for punishments, routine actions, scripts, and problems |
 | AI access restrictions (`/ai-access`) and Cyrene coexistence alerts | When a server administrator or dashboard-authorized role pauses/blocks your AI access in that server, or when Cyrene logs a warning/alert to the configured server channel (server/user/channel/message IDs, category and short summary) | Enforce active AI access restrictions in that server and notify staff in plain text with a link to the original message. Alert records are pruned after 30 days, deleted by `/delete-my-data` and excluded from routine backups; active restrictions follow the same rule as moderation warnings |
 | Discord identity, servers, permissions, dashboard session and OAuth tokens | When you sign in to the dashboard with Discord | Confirm which servers you may administer; tokens stay only in backend memory |
 | Per-server Cyrene preferences, conversational server powers and change audits | When an administrator configures the bot through Discord or the dashboard, or confirms an AI server action | Apply configuration and record actor, server, action, time and outcome, without copying rules, messages or secrets into the audit |
@@ -670,7 +675,12 @@ are rechecked for every change; reads may reuse a verification for up to 30 seco
 Only the owner or someone with the actual Discord Administrator permission may access their
 guild's configuration, while Cyrene is present. Manage Server alone is insufficient.
 Administrators see preferences, channels, aggregate usage and local audits, never private memories
-or conversation histories through the dashboard. The global role, granted only to the account
+or conversation histories through the dashboard. On the **Moderation** screen they also see, for
+their own server only, the action history, active warnings, timeouts, bans and AI access
+restrictions, with the name, avatar and ID of who received and who applied them. People search
+queries the server's members on Discord and is not stored. From that screen an administrator can
+remove a warning, lift a timeout, unban, and restore AI access; each of these actions is recorded
+with its author. The global role, granted only to the account
 configured by the operator, controls AI availability and allowances and sees only minimal server
 identity, aggregate usage and policy audits. It does not open other servers' local configurations.
 Membership in Expresso Pom-Pom does not grant that role.

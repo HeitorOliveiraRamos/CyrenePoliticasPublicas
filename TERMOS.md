@@ -1,6 +1,6 @@
 # Termos de Serviço — CyreneBot
 
-**Última atualização: 30 de novembro de 2026.** *(English version below / versão em inglês no fim.)*
+**Última atualização: 2 de janeiro de 2027.** *(English version below / versão em inglês no fim.)*
 
 CyreneBot é um bot do Discord sobre o jogo Honkai: Star Rail, mantido por `HEITOR OLIVEIRA RAMOS`
 como projeto pessoal e gratuito. Esta página é o combinado entre você e eu sobre o uso dele: o que
@@ -177,8 +177,9 @@ de comunidade. Se o registro em si for ilegal ou abusivo, aí sim fale comigo pe
 Quem administra o servidor é responsável por avisar sua comunidade de que o bot está ali e de que
 esta página e a política de privacidade valem.
 
-O dashboard permite ao administrador local configurar somente a Cyrene em sua própria guild e
-consultar consumo agregado. Não permite visualizar memórias privadas de usuários. O papel global
+O dashboard permite ao administrador local configurar somente a Cyrene em sua própria guild,
+consultar consumo agregado e o histórico de moderação desse servidor, e desfazer punições
+(remover advertência, tirar silenciamento, desbanir e liberar o acesso à IA). Não permite visualizar memórias privadas de usuários. O papel global
 se limita às concessões e franquias de IA, identidade mínima dos servidores, consumo agregado e
 auditoria dessas políticas; ele não concede acesso às preferências locais de terceiros. Acesso
 local do operador, quando existir, decorre das mesmas permissões Discord de qualquer administrador.
@@ -244,7 +245,7 @@ caso em que vale o foro do seu domicílio, como manda o CDC.
 
 # Terms of Service — CyreneBot
 
-**Last updated: November 30, 2026.** *(Portuguese is the version written for the bot's users; this
+**Last updated: January 2, 2027.** *(Portuguese is the version written for the bot's users; this
 English translation says the same things.)*
 
 CyreneBot is a Discord bot about the game Honkai: Star Rail, maintained by `HEITOR OLIVEIRA RAMOS`
@@ -422,8 +423,9 @@ not arbitrated here. If the record itself is illegal or abusive, then do get in 
 Server administrators are responsible for telling their community that the bot is there and that
 this page and the privacy policy apply.
 
-The dashboard lets local administrators configure Cyrene only in their own guild and inspect
-aggregate usage. It does not expose users' private memories. The global role is restricted to
+The dashboard lets local administrators configure Cyrene only in their own guild, inspect
+aggregate usage and that server's moderation history, and undo punishments (remove a warning, lift
+a timeout, unban, and restore AI access). It does not expose users' private memories. The global role is restricted to
 AI availability and allowances, minimal server identity, aggregate usage and policy audits; it
 does not grant access to other servers' local preferences. Any local access held by the operator
 comes from the same Discord permissions required of other administrators.
