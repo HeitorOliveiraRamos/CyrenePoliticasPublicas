@@ -48,7 +48,7 @@ O `/contexto-do-canal` consulta as últimas 50 mensagens por padrão (configurá
 O recorte enviado ao modelo configurado inclui nome e ID do autor, horário, link e texto visível,
 com até 2.000 caracteres de texto por mensagem e orçamento de 20.000 caracteres para o recorte.
 No servidor, quem pede precisa poder ver o canal e ler seu histórico. As regras de `/permissoes`
-também se aplicam; sem bloqueio configurado, permitem o uso. O resumo é efêmero, visível só a quem
+e de comandos por canal do painel também se aplicam; sem bloqueio configurado, permitem o uso. O resumo é efêmero, visível só a quem
 pediu, e essa função não grava o histórico consultado no banco do bot.
 
 Uma resposta pode também consultar até 10 mensagens recentes do canal para entender a conversa
@@ -75,9 +75,10 @@ nessa base, mas o texto pode identificar pessoas.
 
 Se um administrador habilitar explicitamente **Contexto recente de conversa do canal** no painel
 (`cyrene.expressopompom.com`), o bot mantém **somente em memória RAM** (nunca gravado no banco de
-dados nem em backups) um buffer efêmero das últimas 80 mensagens (TTL de 30 minutos) de canais não
-silenciados em `/permissoes`, sincronizado em edições, exclusões e remoção de canal ou saída do
-servidor. Esse recorte só entra no contexto quando o pedido referencia a conversa ao redor (perguntas
+dados nem em backups) um buffer efêmero das últimas 80 mensagens (TTL de 30 minutos) dos canais em
+que responde e em que o contexto não foi desligado, nunca dos silenciados em `/permissoes`,
+sincronizado em edições, exclusões e remoção de canal ou saída do servidor. Desligar o contexto ou
+as respostas de um canal no painel apaga na hora o recorte dele. Esse recorte só entra no contexto quando o pedido referencia a conversa ao redor (perguntas
 autossuficientes sobre HSR não recebem chat paralelo) e sempre confere `VIEW_CHANNEL` e
 `MESSAGE_HISTORY`. Em cadeias longas de respostas, o bot pode compartilhar o resumo conversacional
 do fio (em RAM, por até 2 horas, mantendo UIDs e memórias aprendidas estritamente privados por autor)
@@ -95,9 +96,15 @@ Essa consulta não grava nada no banco.
 **A permissão de leitura de quem pede um resumo não é consentimento individual dos autores.**
 Não mencionar o bot não impede essas leituras de contexto.
 
-**Participação espontânea por canal (opt-in no painel).** Se um administrador habilitar explicitamente **Participação espontânea** no painel (`cyrene.expressopompom.com` → **Recursos e poderes**) e escolher os canais permitidos — controle independente das reações automáticas e dos emotes nas respostas (`emotes_leitura`), e que sempre exclui canais silenciados em `/permissoes` — o bot mantém **somente em memória RAM** (nunca gravado no banco de dados nem em backups) um recorte efêmero das últimas 25 mensagens (TTL de 30 minutos) desses canais, sincronizado em tempo real em edições, exclusões, remoção do canal, saída do servidor ou alteração no painel. O administrador escolhe um perfil de frequência (`baixa`, `normal`, `alta` ou `personalizada` com ajuste fino de chance de avaliação, intervalo por canal e limite diário de respostas) e decide se chamados pelo nome `"Cyrene"` sem `@menção` devem ser atendidos. Quando a amostragem/frequência configurada dispara, o trecho recente em RAM é enviado ao modelo de decisão configurado (API Gemini Decisions do Google, seção 4) para avaliar se houve chamado à Cyrene sem `@menção` (quando habilitado) ou abertura leve para um comentário curto (vetando desabafos sérios, brigas, conversas privadas e moderação). No modo ativo (`live`), se a avaliação aprovar, esse recorte em RAM é enviado ao provedor de voz configurado para gerar uma resposta breve no canal, **sem** acionar aprendizado automático de memórias nem ferramentas de gestão/moderação do servidor. No modo sombra (`shadow`), o bot não publica no canal monitorado e pode enviar apenas o veredito de calibração (pontuações, prévia curta e link) ao canal de testes do operador. O recurso começa **desligado por padrão** em todos os servidores.
+**Controle por canal.** No painel, a administração liga ou desliga cada ação separadamente em cada
+canal: responder, participar, reagir, comandos, scripts do servidor, contexto recente e histórico.
+Desligar só as respostas não impede a leitura feita pelas outras ações que continuarem ligadas ali.
+Silenciar um canal em `/permissoes` ou no painel desliga todas de uma vez, menos os scripts do
+servidor, que têm a própria chave por canal no painel.
 
-**Reações automáticas (opt-in por servidor no painel).** Controle independente de **Emotes e figurinhas nas respostas** (`emotes_leitura`) e da participação espontânea, sempre excluindo canais silenciados em `/permissoes`. Quando um administrador habilita **Reações automáticas** no painel (`cyrene.expressopompom.com` → **Recursos e poderes**), pode definir o modo de canais (todos exceto os marcados ou somente os canais marcados), a chance de avaliação (0% a 100%), cooldowns por canal e por pessoa e o limite diário por servidor (padrão 1.500/dia, de 0 a 5.000). Para decidir se reage com emoji ou emote do servidor, o bot mantém **somente em memória RAM** um recorte efêmero das últimas 12 mensagens (TTL de 20 minutos) de cada canal elegível — purgado imediatamente ao desligar o recurso, excluir/remover um canal, silenciá-lo ou retirar o bot do servidor — e pode enviar ao Gemini Decisions do Google o nome do canal, nomes de exibição e trechos recentes, inclusive de quem não mencionou o bot. O bot pode registrar em log operacional o canal e o resultado da decisão. No modo sombra (`shadow`), em vez de reagir, pode enviar uma prévia, o nome do autor e o link da mensagem ao canal configurado para relatórios. O recurso começa **desligado por padrão** em novos servidores (servidores que já tinham `emotes_leitura` ativo antes da separação mantêm o comportamento anterior até o administrador ajustar no painel).
+**Participação espontânea por canal (opt-in no painel).** Se um administrador habilitar explicitamente **Participação espontânea** no painel (`cyrene.expressopompom.com` → **Recursos e poderes**) e escolher os canais permitidos — controle independente das reações automáticas e dos emotes nas respostas (`emotes_leitura`), e que sempre exclui canais silenciados em `/permissoes` — o bot mantém **somente em memória RAM** (nunca gravado no banco de dados nem em backups) um recorte efêmero das últimas 25 mensagens (TTL de 30 minutos) desses canais, sincronizado em tempo real em edições, exclusões, remoção do canal, saída do servidor ou alteração no painel. O administrador escolhe um perfil de frequência (`baixa`, `normal`, `alta` ou `personalizada` com ajuste fino de chance de avaliação, intervalo por canal e limite diário de respostas) e decide se chamados pelo nome `"Cyrene"` sem `@menção` devem ser atendidos, o que só vale nos canais em que ela responde. Quando a amostragem/frequência configurada dispara, o trecho recente em RAM é enviado ao modelo de decisão configurado (API Gemini Decisions do Google, seção 4) para avaliar se houve chamado à Cyrene sem `@menção` (quando habilitado) ou abertura leve para um comentário curto (vetando desabafos sérios, brigas, conversas privadas e moderação). No modo ativo (`live`), se a avaliação aprovar, esse recorte em RAM é enviado ao provedor de voz configurado para gerar uma resposta breve no canal, **sem** acionar aprendizado automático de memórias nem ferramentas de gestão/moderação do servidor. No modo sombra (`shadow`), o bot não publica no canal monitorado e pode enviar apenas o veredito de calibração (pontuações, prévia curta e link) ao canal de testes do operador. O recurso começa **desligado por padrão** em todos os servidores.
+
+**Reações automáticas (opt-in por servidor no painel).** Controle independente de **Emotes e figurinhas nas respostas** (`emotes_leitura`) e da participação espontânea, sempre excluindo canais silenciados em `/permissoes`. Quando um administrador habilita **Reações automáticas** no painel (`cyrene.expressopompom.com` → **Recursos e poderes**), pode definir o modo de canais (todos exceto os marcados ou somente os canais marcados), a chance de avaliação (0% a 100%), cooldowns por canal e por pessoa e o limite diário por servidor (padrão 1.500/dia, de 0 a 5.000). Para decidir se reage com emoji ou emote do servidor, o bot mantém **somente em memória RAM** um recorte efêmero das últimas 12 mensagens (TTL de 20 minutos) de cada canal elegível — purgado imediatamente ao desligar o recurso, excluir/remover um canal, silenciá-lo ou retirar o bot do servidor — e pode enviar ao Gemini Decisions do Google o nome do canal, nomes de exibição e trechos recentes, inclusive de quem não mencionou o bot. Nos canais em que ela não responde, mensagens que a mencionam também podem ser avaliadas para reação. O bot pode registrar em log operacional o canal e o resultado da decisão. No modo sombra (`shadow`), em vez de reagir, pode enviar uma prévia, o nome do autor e o link da mensagem ao canal configurado para relatórios. O recurso começa **desligado por padrão** em novos servidores (servidores que já tinham `emotes_leitura` ativo antes da separação mantêm o comportamento anterior até o administrador ajustar no painel).
 
 Se um administrador habilitar explicitamente **Busca indexada no histórico (30 dias)** no painel
 (`cyrene.expressopompom.com`), o bot passa a manter um índice de texto das mensagens nos canais
@@ -489,7 +496,8 @@ em até 7 dias.
 Para impedir novas memórias aprendidas, desmarque
 a caixa de aprendizado automático em `/memoria` e desmarque as entradas que não quer no contexto. Parar de mencionar
 o bot não impede a leitura de seus textos em recortes solicitados por outras pessoas. A administração
-pode desligar a IA no servidor com `/ia` e bloquear canais com `/permissoes`. Para outros pedidos
+pode desligar a IA no servidor com `/ia`, bloquear canais com `/permissoes` e desligar cada ação por
+canal no painel. Para outros pedidos
 ou oposição ao uso de seus dados, use o Contato.
 
 ## 6. Segurança e onde os dados ficam
@@ -598,7 +606,7 @@ history is stored: messages not addressed to the bot can be read for specific co
 The excerpt sent to the configured model includes author name and ID, timestamp, link and visible
 text, with up to 2,000 text characters per message and a 20,000-character excerpt budget.
 In a server, the requester must be able to view the channel and read its history. `/permissoes`
-rules also apply; use is allowed unless a block is configured. The summary is ephemeral, visible
+rules and the dashboard's per-channel command rules also apply; use is allowed unless a block is configured. The summary is ephemeral, visible
 only to the requester, and this feature does not save the fetched history in the bot's database.
 
 A response may also fetch up to 10 recent channel messages to understand the surrounding
@@ -623,8 +631,10 @@ link, date, source and category. This collection has no author ID field, but tex
 
 If a server administrator explicitly enables **Recent channel conversation context** in the dashboard
 (`cyrene.expressopompom.com`), the bot keeps **strictly in RAM** (never written to the database or
-backups) an ephemeral buffer of up to 80 recent messages (30-minute TTL) from channels not muted in
-`/permissoes`, synced on edits, deletions, channel removal, and server leave. This excerpt is attached
+backups) an ephemeral buffer of up to 80 recent messages (30-minute TTL) from channels where it
+replies and where context has not been turned off, never from channels muted in `/permissoes`,
+synced on edits, deletions, channel removal, and server leave. Turning off context or replies for a
+channel in the dashboard deletes that channel's excerpt immediately. This excerpt is attached
 only when a mention references the surrounding conversation (standalone HSR questions receive no
 ambient chat) and always verifies `VIEW_CHANNEL` and `MESSAGE_HISTORY`. In long reply chains, the
 bot may share conversational thread state across participants in RAM (up to 2 hours, while keeping
@@ -643,9 +653,15 @@ channel are sent to the configured model. This lookup writes nothing to the data
 **The requester's reading permission is not individual consent from the authors.** Not mentioning
 the bot does not prevent these context reads.
 
-**Per-channel spontaneous chat participation (dashboard opt-in).** If a server administrator explicitly enables **Spontaneous chat** in the dashboard (`cyrene.expressopompom.com` → **Features & powers**) and selects the allowed channels — completely separate from automatic reactions and server emotes in replies (`emotes_leitura`), and always excluding channels muted in `/permissoes` — the bot maintains **strictly in RAM** (never written to the database or backups) an ephemeral buffer of the latest 25 messages (30-minute TTL) for those channels, synced in real time on edits, deletions, channel removal, server leave, or dashboard config changes. Administrators choose a frequency preset (`baixa`, `normal`, `alta`, or `personalizada` with fine-grained sampling chance, per-channel cooldown, and daily reply cap) and decide whether unpinged `"Cyrene"` name calls are enabled. When the configured sampling/frequency triggers, the recent RAM excerpt is sent to the configured decision model (Google's Gemini Decisions API, section 4) to evaluate whether someone addressed Cyrene without an `@mention` (when enabled) or whether there is a light, natural opening for a brief comment (vetoing serious vents, arguments, private conversations, and moderation topics). In active (`live`) mode, if approved, that RAM excerpt is sent to the configured voice AI provider to generate a short reply in the channel, **without** triggering automatic memory learning or server-management/moderation tools. In shadow mode, the bot posts nothing in the monitored channel and may send only the calibration verdict (scores, short preview, and jump link) to the operator's testing channel. This feature defaults to **OFF** on every server.
+**Per-channel control.** In the dashboard, administrators turn each action on or off separately in
+each channel: replying, joining in, reacting, commands, server scripts, recent context and history.
+Turning off replies alone does not stop the reading done by the other actions still on there. Muting
+a channel in `/permissoes` or in the dashboard turns all of them off at once, except server scripts,
+which have their own per-channel switch in the dashboard.
 
-**Automatic reactions (per-server dashboard opt-in).** Independent from **Server emotes & stickers in replies** (`emotes_leitura`) and spontaneous chat, and always excluding channels muted in `/permissoes`. When a server administrator enables **Automatic reactions** in the dashboard (`cyrene.expressopompom.com` → **Features & powers**), they can choose the channel mode (all channels except excluded ones, or only included channels), sampling chance (0%–100%), per-channel and per-user cooldowns, and daily cap per server (default 1,500/day, range 0–5,000). To decide whether to react with emoji or server emotes, the bot keeps **strictly in RAM** an ephemeral buffer of the latest 12 messages (20-minute TTL) per eligible channel — purged immediately when the feature is turned off, a channel is removed/excluded/muted, or the bot leaves the server — and may send the channel name, display names, and recent excerpts to Google's Gemini Decisions API, including messages from people who did not mention the bot. The bot may log the channel and decision outcome operationally. In shadow mode, instead of reacting, it may send a preview, author name, and message link to the configured reporting channel. This feature defaults to **OFF** on new servers (servers that already had `emotes_leitura` enabled before decoupling keep existing behavior until adjusted in the dashboard).
+**Per-channel spontaneous chat participation (dashboard opt-in).** If a server administrator explicitly enables **Spontaneous chat** in the dashboard (`cyrene.expressopompom.com` → **Features & powers**) and selects the allowed channels — completely separate from automatic reactions and server emotes in replies (`emotes_leitura`), and always excluding channels muted in `/permissoes` — the bot maintains **strictly in RAM** (never written to the database or backups) an ephemeral buffer of the latest 25 messages (30-minute TTL) for those channels, synced in real time on edits, deletions, channel removal, server leave, or dashboard config changes. Administrators choose a frequency preset (`baixa`, `normal`, `alta`, or `personalizada` with fine-grained sampling chance, per-channel cooldown, and daily reply cap) and decide whether unpinged `"Cyrene"` name calls are enabled, which only applies in channels where it replies. When the configured sampling/frequency triggers, the recent RAM excerpt is sent to the configured decision model (Google's Gemini Decisions API, section 4) to evaluate whether someone addressed Cyrene without an `@mention` (when enabled) or whether there is a light, natural opening for a brief comment (vetoing serious vents, arguments, private conversations, and moderation topics). In active (`live`) mode, if approved, that RAM excerpt is sent to the configured voice AI provider to generate a short reply in the channel, **without** triggering automatic memory learning or server-management/moderation tools. In shadow mode, the bot posts nothing in the monitored channel and may send only the calibration verdict (scores, short preview, and jump link) to the operator's testing channel. This feature defaults to **OFF** on every server.
+
+**Automatic reactions (per-server dashboard opt-in).** Independent from **Server emotes & stickers in replies** (`emotes_leitura`) and spontaneous chat, and always excluding channels muted in `/permissoes`. When a server administrator enables **Automatic reactions** in the dashboard (`cyrene.expressopompom.com` → **Features & powers**), they can choose the channel mode (all channels except excluded ones, or only included channels), sampling chance (0%–100%), per-channel and per-user cooldowns, and daily cap per server (default 1,500/day, range 0–5,000). To decide whether to react with emoji or server emotes, the bot keeps **strictly in RAM** an ephemeral buffer of the latest 12 messages (20-minute TTL) per eligible channel — purged immediately when the feature is turned off, a channel is removed/excluded/muted, or the bot leaves the server — and may send the channel name, display names, and recent excerpts to Google's Gemini Decisions API, including messages from people who did not mention the bot. In channels where it does not reply, messages that mention it may also be evaluated for a reaction. The bot may log the channel and decision outcome operationally. In shadow mode, instead of reacting, it may send a preview, author name, and message link to the configured reporting channel. This feature defaults to **OFF** on new servers (servers that already had `emotes_leitura` enabled before decoupling keep existing behavior until adjusted in the dashboard).
 
 If a server administrator explicitly enables **Indexed history search (30 days)** in the dashboard
 (`cyrene.expressopompom.com`), the bot maintains a rolling text index of messages in the chosen
@@ -1035,7 +1051,8 @@ For any other request — including a copy of your data — use [Contact](#conta
 Uncheck the automatic learning box in `/memoria` to stop new learned-memory
 writes, and uncheck entries you do not want in context. Not mentioning the bot does not
 prevent your text from being read in excerpts requested by others. Server administrators can disable
-AI with `/ia` and block channels with `/permissoes`. Use Contact for other requests or objections
+AI with `/ia`, block channels with `/permissoes`, and turn off each action per channel in the
+dashboard. Use Contact for other requests or objections
 to processing your data.
 
 ## 6. Security and where the data lives
